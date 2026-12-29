@@ -1,0 +1,10 @@
+[project]
+name = "evaratus-task-generation-challenge"
+version = "1.0.0"
+description = "Environment-only starter for the Evaratus task-generation agent interview"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
