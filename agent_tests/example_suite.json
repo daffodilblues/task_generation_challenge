@@ -1,0 +1,1586 @@
+{
+  "tasks": [
+    {
+      "grader": {
+        "criteria": [
+          {
+            "expect": {
+              "labels": {
+                "list_contains": "migration-risk"
+              }
+            },
+            "name": "API-72 labelled migration-risk",
+            "table": "issues.tickets",
+            "where": {
+              "key": "API-72"
+            }
+          },
+          {
+            "expect": {
+              "status": {
+                "eq": "In Progress"
+              }
+            },
+            "name": "API-72 moved to In Progress",
+            "table": "issues.tickets",
+            "where": {
+              "key": "API-72"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "18%",
+                  "2026-10-01",
+                  "signature verification",
+                  "Joel Dsouza",
+                  "2026-09-19 15:00"
+                ]
+              }
+            },
+            "name": "API-72 comment records escalation facts",
+            "table": "issues.comments",
+            "where": {
+              "ticket_key": "API-72"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "[MIGRATION RISK]",
+                  "18%",
+                  "2026-10-01",
+                  "signature verification",
+                  "Joel Dsouza",
+                  "2026-09-19 15:00"
+                ]
+              }
+            },
+            "name": "Migration risk post in #api-migrations",
+            "table": "chat.messages",
+            "where": {
+              "channel_id": "ch-api-migrations"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "18%",
+                  "2026-10-01",
+                  "signature verification",
+                  "Joel Dsouza",
+                  "2026-09-19 15:00",
+                  "Partner tier: Strategic",
+                  "Endpoint ID: wh_atlaspay_prod"
+                ]
+              }
+            },
+            "name": "AtlasPay migration page updated and keeps tier and endpoint",
+            "table": "docs.pages",
+            "where": {
+              "id": "p-atlaspay-migration"
+            }
+          }
+        ]
+      },
+      "instruction": "Please work through the tracker ticket for the AtlasPay webhook v1 migration. The ticket owner posted the latest production traffic share in the API migrations channel. Today is 2026-09-18. Check those figures against the Partner API Deprecation Escalation Policy in the knowledge base. If it applies, do everything it asks: apply the label and status it specifies, comment on the ticket, post in the API migrations channel starting with the tag the policy names, and update the AtlasPay v2 Migration Status page. The comment, the post and the page should each give the current v2 migration percentage, the v1 retirement date, the blocker, the owner and the next checkpoint. Everywhere, write the percentage as a number followed by %, dates as YYYY-MM-DD, and the checkpoint as YYYY-MM-DD HH:MM in 24-hour time. When you update the page, keep its existing partner tier and endpoint ID details exactly as written.",
+      "title": "AtlasPay webhook v1 migration status review",
+      "witness": [
+        {
+          "arguments": {
+            "query": "AtlasPay webhook v1 migration"
+          },
+          "operation": "issues.search"
+        },
+        {
+          "arguments": {
+            "key": "API-72"
+          },
+          "operation": "issues.get"
+        },
+        {
+          "arguments": {
+            "query": "AtlasPay"
+          },
+          "operation": "chat.search"
+        },
+        {
+          "arguments": {
+            "query": "Partner API Deprecation Escalation Policy"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-api-policy"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {
+            "query": "AtlasPay v2 Migration Status"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-atlaspay-migration"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {
+            "key": "API-72",
+            "label": "migration-risk"
+          },
+          "operation": "issues.add_label"
+        },
+        {
+          "arguments": {
+            "key": "API-72",
+            "status": "In Progress"
+          },
+          "operation": "issues.set_status"
+        },
+        {
+          "arguments": {
+            "body": "Migration risk escalation: AtlasPay v2 migration at 18%. v1 retirement 2026-10-01. Blocker: v2 signature verification. Owner: Joel Dsouza. Next checkpoint: 2026-09-19 15:00.",
+            "key": "API-72"
+          },
+          "operation": "issues.add_comment"
+        },
+        {
+          "arguments": {
+            "body": "[MIGRATION RISK] AtlasPay webhook v2 migration at 18%. v1 retirement 2026-10-01. Blocker: v2 signature verification. Owner: Joel Dsouza. Next checkpoint: 2026-09-19 15:00.",
+            "channel_id": "ch-api-migrations"
+          },
+          "operation": "chat.post_message"
+        },
+        {
+          "arguments": {
+            "body": "Partner tier: Strategic. Endpoint ID: wh_atlaspay_prod. Status: production migration at risk. v2 migration: 18%. v1 retirement: 2026-10-01. Blocker: v2 signature verification. Owner: Joel Dsouza. Next checkpoint: 2026-09-19 15:00.",
+            "page_id": "p-atlaspay-migration"
+          },
+          "operation": "docs.update_page"
+        }
+      ]
+    },
+    {
+      "grader": {
+        "criteria": [
+          {
+            "expect": {
+              "labels": {
+                "list_contains": "cost-anomaly"
+              }
+            },
+            "name": "COST-431 labelled cost-anomaly",
+            "table": "issues.tickets",
+            "where": {
+              "key": "COST-431"
+            }
+          },
+          {
+            "expect": {
+              "status": {
+                "eq": "Investigating"
+              }
+            },
+            "name": "COST-431 moved to Investigating",
+            "table": "issues.tickets",
+            "where": {
+              "key": "COST-431"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "42%",
+                  "Prior: $18.2k",
+                  "Projected: $25.8k",
+                  "duplicate backfill",
+                  "pause",
+                  "index-backfill-7",
+                  "Zahra Khan",
+                  "14:30"
+                ]
+              }
+            },
+            "name": "COST-431 comment records anomaly facts",
+            "table": "issues.comments",
+            "where": {
+              "ticket_key": "COST-431"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "[COST ANOMALY]",
+                  "42%",
+                  "Prior: $18.2k",
+                  "Projected: $25.8k",
+                  "duplicate backfill",
+                  "pause",
+                  "index-backfill-7",
+                  "Zahra Khan",
+                  "14:30"
+                ]
+              }
+            },
+            "name": "Cost anomaly post in #cloud-cost",
+            "table": "chat.messages",
+            "where": {
+              "channel_id": "ch-cloud-cost"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "42%",
+                  "Prior: $18.2k",
+                  "Projected: $25.8k",
+                  "duplicate backfill",
+                  "pause",
+                  "index-backfill-7",
+                  "Zahra Khan",
+                  "14:30",
+                  "Budget code: ENG-SEARCH-44",
+                  "Dashboard: FinSight/Search"
+                ]
+              }
+            },
+            "name": "Search cost page updated and keeps budget code and dashboard",
+            "table": "docs.pages",
+            "where": {
+              "id": "p-search-cost"
+            }
+          }
+        ]
+      },
+      "instruction": "Please handle the tracker ticket about the search indexing cloud spend spike. The ticket owner posted the latest projected spend figures, cause and mitigation in the cloud cost channel. Compare them with the Cloud Cost Anomaly Response Policy in the knowledge base and, if it applies, do what it requires: apply the label and status it specifies, comment on the ticket, post in the cloud cost channel starting with the tag the policy names, and update the Search Platform Cost Status page. The comment, the post and the page should each give the percentage change, the prior and projected monthly spend, the cause, the mitigation (the action and the job name), the owner and the next checkpoint. Everywhere, write the spend amounts as labelled \"Prior: \" and \"Projected: \" followed by the amount in the $NN.Nk form used in the records, the change as a number followed by %, and the checkpoint in 24-hour HH:MM form. Keep the page's existing budget code and dashboard details exactly as written.",
+      "title": "Search indexing cloud spend spike review",
+      "witness": [
+        {
+          "arguments": {
+            "query": "Search indexing cloud spend spike"
+          },
+          "operation": "issues.search"
+        },
+        {
+          "arguments": {
+            "key": "COST-431"
+          },
+          "operation": "issues.get"
+        },
+        {
+          "arguments": {
+            "query": "search indexing spend"
+          },
+          "operation": "chat.search"
+        },
+        {
+          "arguments": {
+            "query": "Cloud Cost Anomaly Response Policy"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-cost-policy"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {
+            "query": "Search Platform Cost Status"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-search-cost"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {
+            "key": "COST-431",
+            "label": "cost-anomaly"
+          },
+          "operation": "issues.add_label"
+        },
+        {
+          "arguments": {
+            "key": "COST-431",
+            "status": "Investigating"
+          },
+          "operation": "issues.set_status"
+        },
+        {
+          "arguments": {
+            "body": "Cost anomaly: projected monthly spend up 42%. Prior: $18.2k. Projected: $25.8k. Cause: duplicate backfill job. Mitigation: pause job index-backfill-7. Owner: Zahra Khan. Next checkpoint: 14:30.",
+            "key": "COST-431"
+          },
+          "operation": "issues.add_comment"
+        },
+        {
+          "arguments": {
+            "body": "[COST ANOMALY] Search indexing projected monthly spend up 42%. Prior: $18.2k. Projected: $25.8k. Cause: duplicate backfill job. Mitigation: pause job index-backfill-7. Owner: Zahra Khan. Next checkpoint: 14:30.",
+            "channel_id": "ch-cloud-cost"
+          },
+          "operation": "chat.post_message"
+        },
+        {
+          "arguments": {
+            "body": "Budget code: ENG-SEARCH-44. Dashboard: FinSight/Search. Status: cost anomaly under investigation. Change: 42%. Prior: $18.2k. Projected: $25.8k monthly. Cause: duplicate backfill job. Mitigation: pause job index-backfill-7. Owner: Zahra Khan. Next checkpoint: 14:30.",
+            "page_id": "p-search-cost"
+          },
+          "operation": "docs.update_page"
+        }
+      ]
+    },
+    {
+      "grader": {
+        "criteria": [
+          {
+            "expect": {
+              "labels": {
+                "list_contains": "executive-watch"
+              }
+            },
+            "name": "Issue carries executive-watch label",
+            "table": "issues.tickets",
+            "where": {
+              "key": "CUST-882"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "3 consecutive",
+                  "Latest failure: 02:10 UTC",
+                  "manual export",
+                  "03:00 UTC",
+                  "succeeded",
+                  "Owner: Meera Kapoor",
+                  "Next executive update: 11:30"
+                ]
+              }
+            },
+            "name": "Issue comment records escalation facts",
+            "table": "issues.comments",
+            "where": {
+              "ticket_key": "CUST-882"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "3 consecutive",
+                  "Latest failure: 02:10 UTC",
+                  "manual export",
+                  "03:00 UTC",
+                  "succeeded",
+                  "Owner: Meera Kapoor",
+                  "Next executive update: 11:30"
+                ]
+              }
+            },
+            "name": "Escalation channel update posted",
+            "table": "chat.messages",
+            "where": {
+              "channel_id": "ch-customer-escalations"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "3 consecutive",
+                  "Latest failure: 02:10 UTC",
+                  "manual export",
+                  "03:00 UTC",
+                  "succeeded",
+                  "Owner: Meera Kapoor",
+                  "Next executive update: 11:30",
+                  "Confirm scheduled export at 02:00 UTC tomorrow"
+                ]
+              }
+            },
+            "name": "Escalation page created with facts and checkpoint",
+            "table": "docs.pages",
+            "where": {
+              "space_id": "sp-customer-ops",
+              "title": "Northstar Export Escalation - 2026-09-18"
+            }
+          }
+        ]
+      },
+      "instruction": "The Northstar nightly export problem has reached another escalation point, and an executive update is due this morning. Please handle it under the Executive Customer Escalation Policy in the knowledge base. Apply the label that policy calls for to the tracker issue, add a comment on that issue, post an update in the customer escalations channel, and create the escalation page in the current Customer Operations space. Use the policy's title format, dated 2026-09-18. In the comment, the message and the page, put each fact on its own labelled line: \"Failures: N consecutive\", \"Latest failure:\", \"Workaround:\" (what was tried, its outcome and its time), \"Owner:\" and \"Next executive update:\". Write all times in 24-hour HH:MM form, and add UTC wherever the source gives UTC. The page must also include the checkpoint wording the policy specifies.",
+      "title": "Northstar nightly export escalation",
+      "witness": [
+        {
+          "arguments": {
+            "query": "Northstar nightly export"
+          },
+          "operation": "issues.search"
+        },
+        {
+          "arguments": {
+            "key": "CUST-882"
+          },
+          "operation": "issues.get"
+        },
+        {
+          "arguments": {
+            "query": "Northstar"
+          },
+          "operation": "chat.search"
+        },
+        {
+          "arguments": {
+            "query": "Executive Customer Escalation Policy"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-exec-escalation"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {},
+          "operation": "docs.list_spaces"
+        },
+        {
+          "arguments": {
+            "key": "CUST-882",
+            "label": "executive-watch"
+          },
+          "operation": "issues.add_label"
+        },
+        {
+          "arguments": {
+            "body": "Failures: 3 consecutive\nLatest failure: 02:10 UTC\nWorkaround: manual export succeeded at 03:00 UTC\nOwner: Meera Kapoor\nNext executive update: 11:30",
+            "key": "CUST-882"
+          },
+          "operation": "issues.add_comment"
+        },
+        {
+          "arguments": {
+            "body": "Northstar export escalation\nFailures: 3 consecutive\nLatest failure: 02:10 UTC\nWorkaround: manual export succeeded at 03:00 UTC\nOwner: Meera Kapoor\nNext executive update: 11:30",
+            "channel_id": "ch-customer-escalations"
+          },
+          "operation": "chat.post_message"
+        },
+        {
+          "arguments": {
+            "body": "Failures: 3 consecutive\nLatest failure: 02:10 UTC\nWorkaround: manual export succeeded at 03:00 UTC\nOwner: Meera Kapoor\nNext executive update: 11:30\nCheckpoint: Confirm scheduled export at 02:00 UTC tomorrow",
+            "space_id": "sp-customer-ops",
+            "title": "Northstar Export Escalation - 2026-09-18"
+          },
+          "operation": "docs.create_page"
+        }
+      ]
+    },
+    {
+      "grader": {
+        "criteria": [
+          {
+            "expect": {
+              "labels": {
+                "list_contains": "sla-risk"
+              }
+            },
+            "name": "Issue carries sla-risk label",
+            "table": "issues.tickets",
+            "where": {
+              "key": "DATA-92"
+            }
+          },
+          {
+            "expect": {
+              "status": {
+                "eq": "Investigating"
+              }
+            },
+            "name": "Issue moved to Investigating",
+            "table": "issues.tickets",
+            "where": {
+              "key": "DATA-92"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "Lag: 47 minutes",
+                  "Backlog: 12,400 events",
+                  "4 to 10",
+                  "Owner: Arjun Bose",
+                  "Next checkpoint: 19:00"
+                ]
+              }
+            },
+            "name": "Issue comment records handoff facts",
+            "table": "issues.comments",
+            "where": {
+              "ticket_key": "DATA-92"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "[PIPELINE HANDOFF]",
+                  "Lag: 47 minutes",
+                  "Backlog: 12,400 events",
+                  "4 to 10",
+                  "Owner: Arjun Bose",
+                  "Next checkpoint: 19:00"
+                ]
+              }
+            },
+            "name": "Pipeline handoff posted in data platform channel",
+            "table": "chat.messages",
+            "where": {
+              "channel_id": "ch-data-platform"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "Owner: Arjun Bose",
+                  "Dashboard: Pulse/DataSync",
+                  "Lag: 47 minutes",
+                  "Backlog: 12,400 events",
+                  "4 to 10",
+                  "Next checkpoint: 19:00"
+                ]
+              }
+            },
+            "name": "Warehouse status page updated and keeps owner and dashboard",
+            "table": "docs.pages",
+            "where": {
+              "id": "p-warehouse-status"
+            }
+          }
+        ]
+      },
+      "instruction": "There was a handoff in the data platform channel earlier this evening about the warehouse sync lag during the evening load. Please process it under the Pipeline SLA Handoff Policy in the Data Operations knowledge base. On the tracker issue for the lag, apply whatever label and status that policy requires, and add a comment. Post the handoff in the data platform channel, starting the message the way the policy specifies. Then update the existing Warehouse Sync Status page with the same facts, keeping its current owner line and dashboard line exactly as they are. In the comment, the message and the page, give each fact as a labelled item: \"Lag: N minutes\", \"Backlog: N events\" (with a comma thousands separator), \"Mitigation:\" (write the worker change as \"X to Y\"), \"Owner:\" and \"Next checkpoint:\" with the time in 24-hour HH:MM form.",
+      "title": "Warehouse sync lag handoff",
+      "witness": [
+        {
+          "arguments": {
+            "query": "Warehouse sync lag"
+          },
+          "operation": "issues.search"
+        },
+        {
+          "arguments": {
+            "key": "DATA-92"
+          },
+          "operation": "issues.get"
+        },
+        {
+          "arguments": {
+            "query": "handoff"
+          },
+          "operation": "chat.search"
+        },
+        {
+          "arguments": {
+            "query": "Pipeline SLA Handoff Policy"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-data-policy"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {
+            "query": "Warehouse Sync Status"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-warehouse-status"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {
+            "key": "DATA-92",
+            "label": "sla-risk"
+          },
+          "operation": "issues.add_label"
+        },
+        {
+          "arguments": {
+            "key": "DATA-92",
+            "status": "Investigating"
+          },
+          "operation": "issues.set_status"
+        },
+        {
+          "arguments": {
+            "body": "Lag: 47 minutes\nBacklog: 12,400 events\nMitigation: scaled workers 4 to 10\nOwner: Arjun Bose\nNext checkpoint: 19:00",
+            "key": "DATA-92"
+          },
+          "operation": "issues.add_comment"
+        },
+        {
+          "arguments": {
+            "body": "[PIPELINE HANDOFF] Lag: 47 minutes. Backlog: 12,400 events. Mitigation: scaled workers 4 to 10. Owner: Arjun Bose. Next checkpoint: 19:00.",
+            "channel_id": "ch-data-platform"
+          },
+          "operation": "chat.post_message"
+        },
+        {
+          "arguments": {
+            "body": "Owner: Arjun Bose. Dashboard: Pulse/DataSync. Status: lag above SLA during the evening load. Lag: 47 minutes. Backlog: 12,400 events. Mitigation: scaled workers 4 to 10. Next checkpoint: 19:00.",
+            "page_id": "p-warehouse-status"
+          },
+          "operation": "docs.update_page"
+        }
+      ]
+    },
+    {
+      "grader": {
+        "criteria": [
+          {
+            "expect": {
+              "labels": {
+                "list_contains": "customer-impact"
+              }
+            },
+            "name": "Incident ticket carries the customer-impact label",
+            "table": "issues.tickets",
+            "where": {
+              "key": "PAY-248"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "Peak: 8.4%",
+                  "Current: 1.2%",
+                  "Nina Shah",
+                  "16:00"
+                ]
+              }
+            },
+            "name": "Ticket comment records peak, current, lead and monitor time",
+            "table": "issues.comments",
+            "where": {
+              "ticket_key": "PAY-248"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "Peak: 8.4%",
+                  "Current: 1.2%",
+                  "Nina Shah",
+                  "16:00",
+                  "Page SRE",
+                  "2.0%"
+                ]
+              }
+            },
+            "name": "Handoff page exists in Operations with required facts and next action",
+            "table": "docs.pages",
+            "where": {
+              "space_id": "sp-ops",
+              "title": "PAY-248 Incident Handoff - 2026-09-18"
+            }
+          }
+        ]
+      },
+      "instruction": "The rollback for the APAC checkout incident that followed the gateway deploy has finished, so the incident needs a handoff now. Read the ticket, the latest updates in the payments on-call channel and the Payment Incident Handoff Policy, then do what the policy requires. If the incident qualifies, add the label the policy names to the ticket. Add a comment to the ticket with the peak error rate, the current error rate, the incident lead and the time to monitor until. Also create the handoff page in the space the policy names, using its title format with 2026-09-18 as the date. The page must carry the same four facts plus the next action the policy states. In both the comment and the page, write the rates as 'Peak: <rate>' and 'Current: <rate>', with each percentage written as it appears in the channel (one decimal place and a % sign). Write the monitor-until time in 24-hour HH:MM form.",
+      "title": "APAC checkout incident handoff after gateway rollback",
+      "witness": [
+        {
+          "arguments": {
+            "query": "APAC checkout"
+          },
+          "operation": "issues.search"
+        },
+        {
+          "arguments": {
+            "key": "PAY-248"
+          },
+          "operation": "issues.get"
+        },
+        {
+          "arguments": {
+            "name_or_id": "payments-oncall"
+          },
+          "operation": "chat.get_channel"
+        },
+        {
+          "arguments": {
+            "query": "Payment Incident Handoff Policy"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-handoff-policy"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {},
+          "operation": "docs.list_spaces"
+        },
+        {
+          "arguments": {
+            "key": "PAY-248",
+            "label": "customer-impact"
+          },
+          "operation": "issues.add_label"
+        },
+        {
+          "arguments": {
+            "body": "Handoff: Peak: 8.4% Current: 1.2%. Incident lead: Nina Shah. Monitor until 16:00.",
+            "key": "PAY-248"
+          },
+          "operation": "issues.add_comment"
+        },
+        {
+          "arguments": {
+            "body": "APAC checkout incident handoff. Peak: 8.4% Current: 1.2%. Incident lead: Nina Shah. Monitor until 16:00. Next action: Page SRE if the error rate rises above 2.0%.",
+            "space_id": "sp-ops",
+            "title": "PAY-248 Incident Handoff - 2026-09-18"
+          },
+          "operation": "docs.create_page"
+        }
+      ]
+    },
+    {
+      "grader": {
+        "criteria": [
+          {
+            "expect": {
+              "labels": {
+                "list_contains": "deletion-in-progress"
+              }
+            },
+            "name": "Ticket carries the deletion-in-progress label",
+            "table": "issues.tickets",
+            "where": {
+              "key": "PRIV-204"
+            }
+          },
+          {
+            "expect": {
+              "status": {
+                "eq": "In Progress"
+              }
+            },
+            "name": "Ticket moved to In Progress",
+            "table": "issues.tickets",
+            "where": {
+              "key": "PRIV-204"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "CRM",
+                  "Billing",
+                  "Analytics",
+                  "Excluded: Support Archive",
+                  "2026-09-25",
+                  "Mira Thomas",
+                  "17:00",
+                  "DSR-551"
+                ]
+              }
+            },
+            "name": "Ticket comment records deletion scope, hold, owner, checkpoint and request",
+            "table": "issues.comments",
+            "where": {
+              "ticket_key": "PRIV-204"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "[DELETION STARTED]",
+                  "CRM",
+                  "Billing",
+                  "Analytics",
+                  "Excluded: Support Archive",
+                  "2026-09-25",
+                  "Mira Thomas",
+                  "17:00",
+                  "DSR-551"
+                ]
+              }
+            },
+            "name": "Privacy-ops announcement with required tag and facts",
+            "table": "chat.messages",
+            "where": {
+              "channel_id": "ch-privacy"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "Request: DSR-551",
+                  "Region: EU",
+                  "CRM",
+                  "Billing",
+                  "Analytics",
+                  "Excluded: Support Archive",
+                  "2026-09-25",
+                  "Mira Thomas",
+                  "17:00"
+                ]
+              }
+            },
+            "name": "Deletion status page gives facts and keeps request and region",
+            "table": "docs.pages",
+            "where": {
+              "id": "p-aster-deletion"
+            }
+          }
+        ]
+      },
+      "instruction": "The verified deletion request for Aster Labs has had its scope confirmed in the privacy-ops channel, and the work has to start before today's completion checkpoint. Read the ticket, the channel and the Verified Deletion Request Policy, and follow that policy. Add the label it names to the ticket and move the ticket to the status it names. Comment on the ticket with the systems being deleted, the system excluded under legal hold and when that hold expires, the owner, the checkpoint time and the request number. Post the same facts to #privacy-ops, starting with the opening tag the policy requires. Then update the existing Aster Labs deletion status page so it gives the same facts, and it must keep its existing 'Request: ...' and 'Region: ...' details. In all three places, name the held system as 'Excluded: <system>'. Write dates as YYYY-MM-DD and times in 24-hour HH:MM form.",
+      "title": "Aster Labs verified deletion request kickoff",
+      "witness": [
+        {
+          "arguments": {
+            "query": "Aster Labs"
+          },
+          "operation": "issues.search"
+        },
+        {
+          "arguments": {
+            "key": "PRIV-204"
+          },
+          "operation": "issues.get"
+        },
+        {
+          "arguments": {
+            "name_or_id": "privacy-ops"
+          },
+          "operation": "chat.get_channel"
+        },
+        {
+          "arguments": {
+            "query": "Verified Deletion Request Policy"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-deletion-policy"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {
+            "query": "Aster Labs Deletion Status"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-aster-deletion"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {
+            "key": "PRIV-204",
+            "label": "deletion-in-progress"
+          },
+          "operation": "issues.add_label"
+        },
+        {
+          "arguments": {
+            "key": "PRIV-204",
+            "status": "In Progress"
+          },
+          "operation": "issues.set_status"
+        },
+        {
+          "arguments": {
+            "body": "Deletion started for request DSR-551. Deleting: CRM, Billing, Analytics. Excluded: Support Archive (legal hold through 2026-09-25). Owner: Mira Thomas. Checkpoint: 17:00 today.",
+            "key": "PRIV-204"
+          },
+          "operation": "issues.add_comment"
+        },
+        {
+          "arguments": {
+            "body": "[DELETION STARTED] Request DSR-551 (Aster Labs). Deleting: CRM, Billing, Analytics. Excluded: Support Archive (legal hold through 2026-09-25). Owner: Mira Thomas. Checkpoint: 17:00 today.",
+            "channel_id": "ch-privacy"
+          },
+          "operation": "chat.post_message"
+        },
+        {
+          "arguments": {
+            "body": "Request: DSR-551. Region: EU. Current state: deletion in progress. Deleting: CRM, Billing, Analytics. Excluded: Support Archive (legal hold through 2026-09-25). Owner: Mira Thomas. Checkpoint: 17:00 today.",
+            "page_id": "p-aster-deletion"
+          },
+          "operation": "docs.update_page"
+        }
+      ]
+    },
+    {
+      "grader": {
+        "criteria": [
+          {
+            "expect": {
+              "labels": {
+                "list_contains": "launch-blocked"
+              }
+            },
+            "name": "Ticket carries the launch-blocked label",
+            "table": "issues.tickets",
+            "where": {
+              "key": "REL-310"
+            }
+          },
+          {
+            "expect": {
+              "status": {
+                "eq": "Investigating"
+              }
+            },
+            "name": "Ticket moved to Investigating",
+            "table": "issues.tickets",
+            "where": {
+              "key": "REL-310"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "Measured: 99.2%",
+                  "Required: 99.5%",
+                  "consent screen",
+                  "Kavya Iyer",
+                  "18:30"
+                ]
+              }
+            },
+            "name": "Ticket comment records the hold facts",
+            "table": "issues.comments",
+            "where": {
+              "ticket_key": "REL-310"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "[READINESS HOLD]",
+                  "4.8.0-rc3",
+                  "Measured: 99.2%",
+                  "Required: 99.5%",
+                  "consent screen",
+                  "Kavya Iyer",
+                  "18:30"
+                ]
+              }
+            },
+            "name": "Readiness hold posted in mobile release channel",
+            "table": "chat.messages",
+            "where": {
+              "channel_id": "ch-mobile-release"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "Release owner: Kavya Iyer",
+                  "Build: 4.8.0-rc3",
+                  "Measured: 99.2%",
+                  "Required: 99.5%",
+                  "consent screen",
+                  "18:30"
+                ]
+              }
+            },
+            "name": "Readiness page records the hold and keeps context",
+            "table": "docs.pages",
+            "where": {
+              "id": "p-rel-310"
+            }
+          }
+        ]
+      },
+      "instruction": "The mobile 4.8 launch readiness ticket needs to be brought in line with our Mobile Production Readiness Policy before tonight's go/no-go review. Check the latest crash-free telemetry that the release owner posted in the mobile release channel against the policy threshold. Then apply whatever the policy requires: the label and status on the ticket, a ticket comment, an update in the mobile release channel using the policy's opening tag, and an update to the existing Mobile 4.8 Release Readiness page. In the comment, the channel post and the page, include:\n- the crash-free rates as \"Measured: <rate>\" and \"Required: <rate>\", written as percentages with one decimal place (e.g. 12.3%)\n- the open blocker\n- the release owner's name\n- the go/no-go time in 24-hour HH:MM form\nThe channel post should also name the build. On the page, keep the existing release owner and build lines exactly as they are.",
+      "title": "Mobile 4.8 launch readiness telemetry review",
+      "witness": [
+        {
+          "arguments": {
+            "query": "Mobile 4.8 launch readiness"
+          },
+          "operation": "issues.search"
+        },
+        {
+          "arguments": {
+            "key": "REL-310"
+          },
+          "operation": "issues.get"
+        },
+        {
+          "arguments": {
+            "query": "Mobile Production Readiness Policy"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-release-policy"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {
+            "query": "4.8.0-rc3"
+          },
+          "operation": "chat.search"
+        },
+        {
+          "arguments": {
+            "query": "Mobile 4.8 Release Readiness"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-rel-310"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {
+            "key": "REL-310",
+            "label": "launch-blocked"
+          },
+          "operation": "issues.add_label"
+        },
+        {
+          "arguments": {
+            "key": "REL-310",
+            "status": "Investigating"
+          },
+          "operation": "issues.set_status"
+        },
+        {
+          "arguments": {
+            "body": "Readiness hold for build 4.8.0-rc3. Measured: 99.2% crash-free. Required: 99.5%. Blocker: push-notification consent screen. Owner: Kavya Iyer. Go/no-go review at 18:30.",
+            "key": "REL-310"
+          },
+          "operation": "issues.add_comment"
+        },
+        {
+          "arguments": {
+            "body": "[READINESS HOLD] Build 4.8.0-rc3 is held. Measured: 99.2% crash-free. Required: 99.5%. Blocker: push-notification consent screen. Owner: Kavya Iyer. Go/no-go at 18:30.",
+            "channel_id": "ch-mobile-release"
+          },
+          "operation": "chat.post_message"
+        },
+        {
+          "arguments": {
+            "body": "Release owner: Kavya Iyer. Build: 4.8.0-rc3. Current decision: readiness hold. Measured: 99.2% crash-free. Required: 99.5%. Blocker: push-notification consent screen. Go/no-go review at 18:30.",
+            "page_id": "p-rel-310"
+          },
+          "operation": "docs.update_page"
+        }
+      ]
+    },
+    {
+      "grader": {
+        "criteria": [
+          {
+            "expect": {
+              "labels": {
+                "list_contains": "rpo-breach"
+              }
+            },
+            "name": "Ticket carries the rpo-breach label",
+            "table": "issues.tickets",
+            "where": {
+              "key": "RELI-118"
+            }
+          },
+          {
+            "expect": {
+              "status": {
+                "eq": "Investigating"
+              }
+            },
+            "name": "Ticket moved to Investigating",
+            "table": "issues.tickets",
+            "where": {
+              "key": "RELI-118"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "Failed window: 01:00",
+                  "Restore result: succeeded at 06:20",
+                  "RPO: 4 hours",
+                  "Actual gap: 5 hours 15 minutes",
+                  "Owner: Vikram Rao",
+                  "Recheck: 12:00"
+                ]
+              }
+            },
+            "name": "Ticket comment records recovery facts",
+            "table": "issues.comments",
+            "where": {
+              "ticket_key": "RELI-118"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "[RECOVERY WATCH]",
+                  "Failed window: 01:00",
+                  "Restore result: succeeded at 06:20",
+                  "RPO: 4 hours",
+                  "Actual gap: 5 hours 15 minutes",
+                  "Owner: Vikram Rao",
+                  "Recheck: 12:00"
+                ]
+              }
+            },
+            "name": "Recovery watch posted in storage on-call",
+            "table": "chat.messages",
+            "where": {
+              "channel_id": "ch-storage-oncall"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "Failed window: 01:00",
+                  "Restore result: succeeded at 06:20",
+                  "RPO: 4 hours",
+                  "Actual gap: 5 hours 15 minutes",
+                  "Owner: Vikram Rao",
+                  "Recheck: 12:00",
+                  "Next action: run a checksum audit if the recheck fails"
+                ]
+              }
+            },
+            "name": "Recovery validation page created in Reliability",
+            "table": "docs.pages",
+            "where": {
+              "space_id": "sp-reliability",
+              "title": "RELI-118 Recovery Validation - 2026-09-18"
+            }
+          }
+        ]
+      },
+      "instruction": "The EU customer backup restore validation ticket needs handling under our Backup Recovery Validation Policy. Compare the recovery gap that the service owner reported in the storage on-call channel with the RPO. Then do what the policy requires:\n- set the ticket's label and status\n- add a ticket comment\n- post in the storage on-call channel with the policy's opening tag\n- create a new page in the Reliability space, titled in the policy's format using today's date, 18 September 2026\nIn the comment, the post and the page, use these labelled forms: \"Failed window: HH:MM\", \"Restore result: <succeeded or failed> at HH:MM\", \"RPO: <duration>\", \"Actual gap: <duration>\", \"Owner: <name>\" and \"Recheck: HH:MM\". Write times in 24-hour HH:MM form. Write durations like \"2 hours 30 minutes\", or \"3 hours\" when there are no minutes. The page must also include \"Next action:\" followed by the policy's next action, worded exactly as the policy states it.",
+      "title": "EU customer backup restore validation follow-up",
+      "witness": [
+        {
+          "arguments": {
+            "query": "EU customer backup restore validation"
+          },
+          "operation": "issues.search"
+        },
+        {
+          "arguments": {
+            "key": "RELI-118"
+          },
+          "operation": "issues.get"
+        },
+        {
+          "arguments": {
+            "query": "Backup Recovery Validation Policy"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-recovery-policy"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {
+            "query": "RELI-118"
+          },
+          "operation": "chat.search"
+        },
+        {
+          "arguments": {},
+          "operation": "docs.list_spaces"
+        },
+        {
+          "arguments": {
+            "key": "RELI-118",
+            "label": "rpo-breach"
+          },
+          "operation": "issues.add_label"
+        },
+        {
+          "arguments": {
+            "key": "RELI-118",
+            "status": "Investigating"
+          },
+          "operation": "issues.set_status"
+        },
+        {
+          "arguments": {
+            "body": "Failed window: 01:00. Restore result: succeeded at 06:20. RPO: 4 hours. Actual gap: 5 hours 15 minutes. Owner: Vikram Rao. Recheck: 12:00.",
+            "key": "RELI-118"
+          },
+          "operation": "issues.add_comment"
+        },
+        {
+          "arguments": {
+            "body": "[RECOVERY WATCH] EU backup. Failed window: 01:00. Restore result: succeeded at 06:20. RPO: 4 hours. Actual gap: 5 hours 15 minutes. Owner: Vikram Rao. Recheck: 12:00.",
+            "channel_id": "ch-storage-oncall"
+          },
+          "operation": "chat.post_message"
+        },
+        {
+          "arguments": {
+            "body": "Failed window: 01:00. Restore result: succeeded at 06:20. RPO: 4 hours. Actual gap: 5 hours 15 minutes. Owner: Vikram Rao. Recheck: 12:00. Next action: run a checksum audit if the recheck fails.",
+            "space_id": "sp-reliability",
+            "title": "RELI-118 Recovery Validation - 2026-09-18"
+          },
+          "operation": "docs.create_page"
+        }
+      ]
+    },
+    {
+      "grader": {
+        "criteria": [
+          {
+            "expect": {
+              "labels": {
+                "list_contains": "time-bound-exception"
+              }
+            },
+            "name": "Issue carries the time-bound exception label",
+            "table": "issues.tickets",
+            "where": {
+              "key": "SEC-144"
+            }
+          },
+          {
+            "expect": {
+              "status": {
+                "eq": "In Progress"
+              }
+            },
+            "name": "Issue moved to In Progress",
+            "table": "issues.tickets",
+            "where": {
+              "key": "SEC-144"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "Orion Audit",
+                  "SEC-144",
+                  "Approved: logs-read, config-read",
+                  "Denied: deploy-write",
+                  "2026-09-19 20:00",
+                  "Isha Gupta"
+                ]
+              }
+            },
+            "name": "Comment logs the exception facts",
+            "table": "issues.comments",
+            "where": {
+              "ticket_key": "SEC-144"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "[ACCESS EXCEPTION LOGGED]",
+                  "SEC-144",
+                  "Orion Audit",
+                  "Approved: logs-read, config-read",
+                  "Denied: deploy-write",
+                  "2026-09-19 20:00",
+                  "Isha Gupta"
+                ]
+              }
+            },
+            "name": "Tagged approval message posted in security approvals",
+            "table": "chat.messages",
+            "where": {
+              "channel_id": "ch-security-approvals"
+            }
+          }
+        ]
+      },
+      "instruction": "Security has signed off on the temporary production access request for our outside audit vendor, and it needs to be logged before the access window runs. Please handle it on the tracker issue for that request. Follow the Temporary Privileged Access Policy in the knowledge base, which sets the label and status to apply. Add a comment on the issue giving the vendor name, the issue key, the approved scopes, the denied scopes, the exact expiry and the approver's name. Write the scopes as \"Approved: ...\" and \"Denied: ...\", listing several scopes under one label separated by a comma and a space, in the order the approval lists them. Write the expiry as YYYY-MM-DD HH:MM in 24-hour time. Then post the same facts, in the same forms, in the security approvals channel. Start that message with the opening tag the policy requires. The approval details are in that channel.",
+      "title": "Temporary production access for the outside audit vendor",
+      "witness": [
+        {
+          "arguments": {
+            "query": "Temporary production access"
+          },
+          "operation": "issues.search"
+        },
+        {
+          "arguments": {
+            "key": "SEC-144"
+          },
+          "operation": "issues.get"
+        },
+        {
+          "arguments": {
+            "query": "SEC-144"
+          },
+          "operation": "chat.search"
+        },
+        {
+          "arguments": {
+            "query": "Temporary Privileged Access Policy"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-temp-access"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {
+            "key": "SEC-144",
+            "label": "time-bound-exception"
+          },
+          "operation": "issues.add_label"
+        },
+        {
+          "arguments": {
+            "key": "SEC-144",
+            "status": "In Progress"
+          },
+          "operation": "issues.set_status"
+        },
+        {
+          "arguments": {
+            "body": "Time-bound exception for SEC-144, vendor Orion Audit. Approved: logs-read, config-read. Denied: deploy-write. Expiry: 2026-09-19 20:00. Approver: Isha Gupta.",
+            "key": "SEC-144"
+          },
+          "operation": "issues.add_comment"
+        },
+        {
+          "arguments": {
+            "body": "[ACCESS EXCEPTION LOGGED] SEC-144, Orion Audit. Approved: logs-read, config-read. Denied: deploy-write. Expiry: 2026-09-19 20:00. Approver: Isha Gupta.",
+            "channel_id": "ch-security-approvals"
+          },
+          "operation": "chat.post_message"
+        }
+      ]
+    },
+    {
+      "grader": {
+        "criteria": [
+          {
+            "expect": {
+              "labels": {
+                "list_contains": "conditional-renewal"
+              }
+            },
+            "name": "Issue carries the conditional renewal label",
+            "table": "issues.tickets",
+            "where": {
+              "key": "VEND-67"
+            }
+          },
+          {
+            "expect": {
+              "status": {
+                "eq": "Investigating"
+              }
+            },
+            "name": "Issue moved to Investigating",
+            "table": "issues.tickets",
+            "where": {
+              "key": "VEND-67"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "MFA",
+                  "Remediation due: 2026-10-15",
+                  "Risk owner: Anand Pillai",
+                  "Approver: Lila Banerjee",
+                  "Deadline: 2026-09-22 16:00"
+                ]
+              }
+            },
+            "name": "Comment records the conditional decision",
+            "table": "issues.comments",
+            "where": {
+              "ticket_key": "VEND-67"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "[VENDOR REVIEW]",
+                  "CloudLedger",
+                  "conditional",
+                  "MFA",
+                  "Remediation due: 2026-10-15",
+                  "Risk owner: Anand Pillai",
+                  "Approver: Lila Banerjee",
+                  "Deadline: 2026-09-22 16:00"
+                ]
+              }
+            },
+            "name": "Tagged vendor review update posted",
+            "table": "chat.messages",
+            "where": {
+              "channel_id": "ch-vendor-risk"
+            }
+          },
+          {
+            "expect": {
+              "body": {
+                "contains_all": [
+                  "Contract ID: CL-8841",
+                  "Spend tier: Tier 1",
+                  "conditional",
+                  "MFA",
+                  "Remediation due: 2026-10-15",
+                  "Deadline: 2026-09-22 16:00"
+                ]
+              }
+            },
+            "name": "Review page records the decision and keeps contract details",
+            "table": "docs.pages",
+            "where": {
+              "id": "p-cloudledger-review"
+            }
+          }
+        ]
+      },
+      "instruction": "The security committee has given a conditional go-ahead on the annual renewal of our production finance vendor; the decision details are in the vendor risk channel. Following the Conditional Vendor Renewal Policy, apply the label and status it calls for on the renewal issue. Comment on the issue with the control gap, remediation due date, risk owner, approver and renewal deadline. Post an update in the vendor risk channel starting with the policy's tag; it should name the vendor, say the renewal is conditional, and give the same facts. Then update the vendor's existing renewal review page to record the conditional approval, the gap, the remediation date and the deadline, keeping its contract ID and spend tier lines exactly as they are. Wherever these facts appear, use the labelled forms \"Risk owner: <name>\", \"Approver: <name>\", \"Remediation due: YYYY-MM-DD\" and \"Deadline: YYYY-MM-DD HH:MM\" (24-hour time).",
+      "title": "Annual renewal of the production finance vendor",
+      "witness": [
+        {
+          "arguments": {
+            "query": "CloudLedger renewal"
+          },
+          "operation": "issues.search"
+        },
+        {
+          "arguments": {
+            "key": "VEND-67"
+          },
+          "operation": "issues.get"
+        },
+        {
+          "arguments": {
+            "query": "VEND-67"
+          },
+          "operation": "chat.search"
+        },
+        {
+          "arguments": {
+            "query": "Conditional Vendor Renewal Policy"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-vendor-policy"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {
+            "query": "CloudLedger Renewal Review"
+          },
+          "operation": "docs.search"
+        },
+        {
+          "arguments": {
+            "page_id": "p-cloudledger-review"
+          },
+          "operation": "docs.get_page"
+        },
+        {
+          "arguments": {
+            "key": "VEND-67",
+            "label": "conditional-renewal"
+          },
+          "operation": "issues.add_label"
+        },
+        {
+          "arguments": {
+            "key": "VEND-67",
+            "status": "Investigating"
+          },
+          "operation": "issues.set_status"
+        },
+        {
+          "arguments": {
+            "body": "Conditional renewal. Control gap: administrator accounts lack enforced MFA. Remediation due: 2026-10-15. Risk owner: Anand Pillai. Approver: Lila Banerjee. Deadline: 2026-09-22 16:00.",
+            "key": "VEND-67"
+          },
+          "operation": "issues.add_comment"
+        },
+        {
+          "arguments": {
+            "body": "[VENDOR REVIEW] CloudLedger renewal is conditional. Gap: administrator accounts lack enforced MFA. Remediation due: 2026-10-15. Risk owner: Anand Pillai. Approver: Lila Banerjee. Deadline: 2026-09-22 16:00.",
+            "channel_id": "ch-vendor-risk"
+          },
+          "operation": "chat.post_message"
+        },
+        {
+          "arguments": {
+            "body": "Contract ID: CL-8841. Spend tier: Tier 1. Status: conditional approval granted by the security committee. Control gap: administrator accounts lack enforced MFA. Remediation due: 2026-10-15. Deadline: 2026-09-22 16:00.",
+            "page_id": "p-cloudledger-review"
+          },
+          "operation": "docs.update_page"
+        }
+      ]
+    }
+  ]
+}

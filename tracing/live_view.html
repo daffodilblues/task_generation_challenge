@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run · JSON</title>
+<style>
+:root{color-scheme:light dark;--line:#dbe1e7;--muted:#596779;--active:#e4efff;--accent:#194e9b}
+@media(prefers-color-scheme:dark){:root{--line:#353b45;--muted:#acb8ca;--active:#203651;--accent:#9ac5ff}}
+*{box-sizing:border-box}
+body{margin:0;font:12px/1.45 system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column}
+header,h2{display:flex;align-items:center;gap:12px;margin:0;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px}
+select,button{font:inherit;color:inherit;background:Canvas;border:1px solid var(--line);border-radius:4px;padding:3px 6px;cursor:pointer}
+select{min-width:0;max-width:55vw}
+header{flex-wrap:wrap;gap:5px 12px}
+#status{margin-left:auto;color:var(--muted)}
+#usage{display:flex;flex-wrap:wrap;gap:3px 14px;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+#usage span{white-space:nowrap}
+#usage b{color:CanvasText;font-weight:600}
+@media(max-width:1050px){#usage{order:1;flex-basis:100%}}
+main{flex:1;min-height:0;display:grid;grid-template-columns:210px repeat(2,minmax(0,1fr))}
+nav,pre{overflow:auto}
+nav button{display:block;width:100%;border:0;border-radius:0;text-align:left;padding:7px 10px;overflow-wrap:anywhere}
+nav button:hover,button[aria-current=true]{background:var(--active);color:var(--accent)}
+small{display:block;color:var(--muted);font-size:11px}
+button[data-result="Failed"] small{color:#b33525;font-weight:600}
+@media(prefers-color-scheme:dark){button[data-result="Failed"] small{color:#ffac99}}
+section{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line)}
+h2{height:39px}h2 button{margin-left:auto;font-weight:400}
+pre{margin:0;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:11.5px/1.55 ui-monospace,Menlo,monospace}
+@media(max-width:860px){main{grid-template-columns:155px minmax(0,1fr);grid-template-rows:1fr 1fr}nav{grid-row:span 2}section+section{border-top:1px solid var(--line)}}
+</style>
+<header>
+  <select id="runs" aria-label="Run"></select>
+  <div id="usage">
+    <span>Started <b id="started">—</b></span>
+    <span>Elapsed <b id="elapsed">—</b></span>
+    <span title="Includes requests still waiting for a response">Model <b id="model">—</b></span>
+    <span title="Workspace calls excluding cache hits">Workspace <b id="workspace">—</b></span>
+  </div>
+  <span id="status"></span>
+  <label><input id="failures" type="checkbox"> Failures &amp; retries (<span id="count">0</span>)</label>
+  <label><input id="follow" type="checkbox" checked> Follow</label>
+</header>
+<main>
+<nav aria-label="Calls"></nav>
+<section><h2>Input <button data-copy="input">Copy</button></h2><pre id="input"></pre></section>
+<section><h2><span id="outputTitle">Output</span>
+  <select id="reportView" aria-label="Validation details" hidden></select>
+  <button data-copy="output">Copy</button></h2><pre id="output"></pre></section>
+</main>
+<script>
+// Each agent has its own conversation. A reply may arrive after another agent's request.
+function calls(events) {
+  const rows = [], agents = new Map();
+  // Writers work in parallel, but each issue has just one writer at a time.
+  const validations = new Map();
+  for (const e of events) {
+    const state = agents.get(e.agent);
+    const add = (label, input, output) => {
+      const row = {id:e.number, agent:e.agent, label, input, output};
+      rows.push(row);
+      return row;
+    };
+    switch (e.event) {
+      case 'instructions':
+        agents.set(e.agent, {messages:[{role:'developer',content:e.system}], tools:e.tools, pending:[]});
+        break;
+      case 'model_request':
+        // Tool outputs are already in the history, even when one is the last message.
+        if (e.new_message.type !== 'function_call_output') state.messages.push(e.new_message);
+        state.row = add('Model', {input:state.messages.slice(), tools:state.tools});
+        break;
+      case 'model_retry': add('Model retry', e.reason, 'Retrying once'); break;
+      case 'model_reply':
+        if (!state?.row) break;
+        state.row.output = e.output;
+        state.messages.push(...e.output);
+        state.pending = e.output.filter(item => item.type === 'function_call');
+        break;
+      case 'task_validation':
+        validations.set(e.issue_key, e);
+        break;
+      case 'tool_call': {
+        const call = state?.pending.shift();
+        if (call) state.messages.push({type:'function_call_output', call_id:call.call_id, output:e.outcome});
+        const row = add([e.tool,e.input?.operation || e.input?.issue_key].filter(Boolean).join(' · '), e.input, e.outcome);
+        if (e.tool === 'submit_task' || e.tool === 'revise_task') {
+          const key = e.input?.issue_key;
+          const validation = validations.get(key);
+          row.report = validation?.report;
+          row.replayed = validation?.replayed;
+          validations.delete(key);
+          if (e.tool === 'revise_task') row.passed = row.report?.valid;
+        }
+        if (e.tool === 'submit_task') row.passed = e.outcome?.passed;
+        break;
+      }
+      case 'original_witness_replay':
+        add('Original witness replay · '+e.issue_key, e.input, e.report);
+        break;
+      case 'draft_validation': add('Validate · '+e.input.issue_key,e.input,e.outcome).passed = e.outcome?.passed; break;
+      case 'suite_validation': {
+        const row = add('Suite validation',e.input ?? null,e.report);
+        row.report = e.report;
+        row.passed = e.report?.valid;
+        break;
+      }
+      case 'reviewed': add('Review · '+e.issue_key,e.issue_key,e); break;
+      case 'repairs_skipped': case 'problems_left': case 'run_failed': add(e.event,null,e); break;
+      case 'run_finished': add('Final tasks',null,e.suite); break;
+    }
+  }
+  // Pair only the next successful validation of the same issue with its failure.
+  const pending = new Set();
+  for (const row of rows) {
+    const key = row.input?.issue_key ?? 'suite';
+    if (row.passed === false) {
+      pending.add(key);
+      row.result = 'Failed';
+    } else if (row.passed === true && pending.delete(key)) {
+      row.result = 'Retry passed';
+    }
+  }
+  return rows;
+}
+
+function outputViews(row) {
+  const views = new Map();
+  if (!row.report) return views.set('Output', row.output);
+  const failed = [...(row.report.checks || []), ...(row.report.suite_checks || [])]
+    .filter(check => check.passed === false);
+  if (failed.length) views.set('Failed checks ('+failed.length+')', failed);
+  if (row.report !== row.output) views.set('Tool feedback', row.output);
+  views.set(row.replayed ? 'Validator JSON (replayed)' : 'Validator JSON', row.report);
+  return views;
+}
+
+// Render nested JSON strings as objects so prompts, arguments and results are readable.
+function pretty(value) {
+  return JSON.stringify(value, (_, v) => {
+    if (typeof v === 'string' && /^[\[{]/.test(v.trim())) {
+      try { return JSON.parse(v); } catch { /* Ordinary text */ }
+    }
+    return v;
+  }, 2);
+}
+
+function runStats(events, running, now = Date.now()) {
+  const start = events[0];
+  const started = new Date(start.time);
+  const end = running ? now : Date.parse(events.at(-1).time);
+  const seconds = Math.max(0, Math.floor((end - started) / 1000));
+  const elapsed = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+    .map(value => String(value).padStart(2, '0')).join(':');
+  let model = 0, workspace = 0;
+  for (const e of events) {
+    if (e.event === 'model_request' || e.event === 'model_retry') model++;
+    if (e.event === 'workspace_read') workspace += e.cost ?? (e.cached ? 0 : 1);
+  }
+  // Older traces predate recorded budgets. Show their actual usage alone.
+  const usage = (count, limit) => limit == null ? String(count) : count + '/' + limit;
+  return {started, elapsed, model:usage(model,start.model_limit),
+          workspace:usage(workspace,start.workspace_limit)};
+}
+
+const $ = id => document.getElementById(id);
+const nav = document.querySelector('nav');
+const events = [];
+const params = new URLSearchParams(location.search);
+let run = params.get('run') || '';
+let selected = Number(params.get('event')), rows = [];
+$('failures').checked = params.has('failures');
+if (selected) $('follow').checked = false;
+const reportView = $('reportView');
+function showOutput(row) {
+  const views = outputViews(row);
+  reportView.hidden = views.size === 1;
+  $('outputTitle').hidden = !reportView.hidden;
+  $('outputTitle').textContent = views.keys().next().value;
+  reportView.replaceChildren(...Array.from(views.keys(), label => new Option(label,label)));
+  const render = () => {
+    const value = views.get(reportView.value);
+    const text = reportView.value === 'Output' ? pretty(value) : JSON.stringify(value,null,2);
+    $('output').textContent = text ?? 'Waiting for reply…';
+    $('output').scrollTop = 0;
+  };
+  reportView.onchange = render;
+  render();
+}
+let displayed;
+function show(row) {
+  if (!row) return;
+  const changed = displayed?.id !== row.id;
+  selected = row.id;
+  for (const button of nav.children) button.setAttribute('aria-current',button.value === String(selected));
+  if (changed || (displayed.output === undefined && row.output !== undefined)) {
+    const panel = $('input');
+    const text = pretty(row.input);
+    if (panel.textContent !== text) panel.textContent = text;
+    if (changed) panel.scrollTop = 0;
+    showOutput(row);
+  }
+  displayed = row;
+}
+function draw() {
+  rows = calls(events);
+  $('count').textContent = rows.filter(row => row.result === 'Failed').length;
+  if ($('failures').checked) rows = rows.filter(row => row.result);
+  nav.replaceChildren(...rows.map(row => {
+    const button = document.createElement('button');
+    button.value = row.id;
+    const meta = document.createElement('small');
+    if (row.result) button.dataset.result = row.result;
+    meta.textContent = [row.id,row.result,row.agent,row.output === undefined ? '…' : ''].filter(Boolean).join(' · ');
+    button.append(meta,row.label);
+    button.onclick = () => { $('follow').checked = false; show(row); };
+    return button;
+  }));
+  if (!rows.length) {
+    displayed = undefined;
+    reportView.hidden = true;
+    $('outputTitle').hidden = false;
+    $('outputTitle').textContent = 'Output';
+    $('input').textContent = $('failures').checked ? 'No failed validations recorded yet.' : '';
+    $('output').textContent = '';
+    return;
+  }
+  if ($('follow').checked) nav.scrollTop = nav.scrollHeight;
+  show(rows.find(r => !$('follow').checked && r.id === selected) || rows.at(-1));
+  if (!$('follow').checked) nav.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
+}
+$('failures').onchange = () => {
+  if ($('failures').checked) {
+    const first = calls(events).find(row => row.result === 'Failed');
+    if (first) { selected = first.id; $('follow').checked = false; }
+  }
+  draw();
+};
+$('follow').onchange = draw;
+$('runs').onchange = () => location.search = new URLSearchParams({run:$('runs').value});
+for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () => {
+  try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Copy failed'; }
+  setTimeout(() => b.textContent = 'Copy',1200);
+};
+async function poll() {
+  try {
+    const query = new URLSearchParams({after:events.length});
+    if (run) query.set('run',run);
+    const response = await fetch('/events?'+query);
+    if (!response.ok) throw Error();
+    const data = await response.json();
+    run = data.run;
+    $('status').textContent = data.running ? 'Live' : 'Stopped';
+    if (data.events.length) { events.push(...data.events); draw(); }
+    if (events.length) {
+      const stats = runStats(events, data.running);
+      $('started').textContent = stats.started.toLocaleTimeString();
+      $('started').title = stats.started.toString();
+      $('elapsed').textContent = stats.elapsed;
+      $('model').textContent = stats.model;
+      $('workspace').textContent = stats.workspace;
+    }
+    if (!$('runs').length) {
+      $('runs').add(new Option(run,run));
+      fetch('/runs').then(r => r.json()).then(items => {
+        for (const item of items) if (item.name !== run) $('runs').add(new Option(item.name,item.name));
+      });
+    }
+    if (!data.running) return;
+  } catch { $('status').textContent = 'Reconnecting…'; }
+  setTimeout(poll,1000);
+}
+poll();
+</script>
+</html>

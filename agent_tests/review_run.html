@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task review</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1280px;padding:24px;background:#f4f5f1;color:#182f32;font:14px/1.5 system-ui}
+header,nav,footer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+header{justify-content:space-between}small{overflow-wrap:anywhere}nav{margin:18px 0}
+button,select,textarea{font:inherit;border:1px solid #b8c7c2;border-radius:7px;padding:7px 12px;background:white;color:inherit}
+button{cursor:pointer}button[aria-current=true],#export{background:#145c54;color:white}
+h1{font-size:20px;margin:8px 0}h2{font-size:15px;margin:0 0 10px}p{margin:5px 0;white-space:pre-wrap}
+article{padding:18px;background:white;border-radius:12px;margin-bottom:14px;overflow-wrap:anywhere}
+main{display:grid;grid-template-columns:1fr 1fr;gap:14px}section,details{padding:10px 0;border-top:1px solid #dde6e2}
+summary{cursor:pointer}pre,code{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 monospace;color:#195d55}
+pre{margin:6px 0}textarea{width:100%;min-height:88px;margin:10px 0}#warnings{color:#983815}
+@media(max-width:760px){main{display:block}body{padding:12px}}
+</style>
+<header><small id="run"></small><button id="export">Export notes</button></header>
+<nav></nav>
+<article><h1></h1><p id="instruction"></p><p id="warnings"></p></article>
+<article id="discussion" hidden>
+<h2>What could the grader miss?</h2>
+<small>Each example changes one write in a copy of this task. The result comes from replay. Check the suggested expectation against the policy.</small>
+<div id="examples"></div>
+</article>
+<article><h2>1 · Discovery — open each step to inspect its evidence</h2><div id="reads"></div></article>
+<main>
+<article><h2>2 · Witness changes</h2><div id="writes"></div></article>
+<article><h2>3 · Grader criteria</h2><div id="criteria"></div></article>
+</main>
+<article>
+<h2>4 · Your assessment</h2>
+<p>Would a colleague ask this naturally? Can they locate the work without being given the answer? Does each write follow from a source? Would the grader reject one wrong fact and accept a fair rewording?</p>
+<textarea aria-label="Review notes" placeholder="Record the step or criterion, a counterexample, and a suggested fix."></textarea>
+<footer><select aria-label="Verdict"><option>Unreviewed</option><option>Keep</option><option>Revise</option><option>Reject</option></select>
+<button id="next">Next task →</button><small id="status"></small></footer>
+</article>
+<script type="application/json" id="data">REVIEW_DATA</script>
+<script>
+const get = selector => document.querySelector(selector);
+const run = JSON.parse(get('#data').textContent);
+const key = 'task-review/' + run.name;
+let current = 0;
+let notes = run.tasks.map(task => ({title:task.title, verdict:'Unreviewed', note:''}));
+try {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (saved && saved.every((row,i) => row.title === notes[i]?.title) && saved.length === notes.length) notes = saved;
+} catch {}
+function add(parent, tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function navigation() {
+  const done = notes.filter(row => row.verdict !== 'Unreviewed').length;
+  get('#run').textContent = run.name + ' · ' + done + ' of ' + notes.length + ' reviewed';
+  get('nav').replaceChildren();
+  notes.forEach((row,i) => {
+    const button = add(get('nav'),'button', (i+1) + (row.verdict === 'Unreviewed' ? '' : ' · '+row.verdict));
+    button.setAttribute('aria-current',String(current === i));
+    button.title = row.title;
+    button.onclick = () => show(i);
+  });
+}
+function show(index) {
+  current = index;
+  const task = run.tasks[index];
+  navigation();
+  get('h1').textContent = (index+1) + '. ' + task.title;
+  get('#instruction').textContent = task.instruction;
+  get('#warnings').textContent = task.warnings.join('\n');
+  get('#discussion').hidden = !task.examples.length;
+  get('#examples').replaceChildren();
+  for (const example of task.examples) {
+    const detail = add(get('#examples'),'details','');
+    const verdict = example.replay_accepted ? 'Passed · expected to fail' : 'Failed · expected to pass';
+    const category = example.category.replaceAll('_',' ');
+    add(detail,'summary', category + ' · step ' + example.step + ' · ' + verdict);
+    add(detail,'strong','Original answer');
+    add(detail,'p',example.original);
+    add(detail,'strong','Alternative answer');
+    add(detail,'p',example.alternative);
+    add(detail,'small','Which required fact changed? Could the five operators distinguish these answers fairly?');
+  }
+  for (const id of ['reads','writes','criteria']) get('#'+id).replaceChildren();
+  for (const step of task.reads) {
+    const detail = add(get('#reads'),'details','');
+    add(detail,'summary',step.number + '. ' + step.operation + ' ' + JSON.stringify(step.arguments));
+    add(detail,'pre',JSON.stringify(step.result,null,2));
+  }
+  for (const step of task.writes) {
+    const box = add(get('#writes'),'section','');
+    const {body,...args} = step.arguments;
+    add(box,'strong',step.number + '. ' + step.operation);
+    add(box,'pre',JSON.stringify(args));
+    if (body) add(box,'p',body);
+  }
+  for (const rule of task.criteria) {
+    const box = add(get('#criteria'),'section','');
+    add(box,'strong',rule.name);
+    add(box,'pre',rule.table + ' ' + JSON.stringify(rule.where));
+    add(box,'pre',JSON.stringify(rule.expect,null,2));
+  }
+  get('textarea').value = notes[index].note;
+  get('select').value = notes[index].verdict;
+  get('#status').textContent = 'Export your notes before moving this file.';
+  window.scrollTo(0,0);
+}
+function save() {
+  notes[current].note = get('textarea').value;
+  notes[current].verdict = get('select').value;
+  try {
+    localStorage.setItem(key,JSON.stringify(notes));
+    get('#status').textContent = 'Saved in this browser.';
+  } catch {get('#status').textContent = 'Storage unavailable. Export before closing.'}
+}
+get('textarea').oninput = save;
+get('select').onchange = () => {save(); navigation();};
+get('#next').onclick = () => show((current+1)%notes.length);
+get('#export').onclick = () => {
+  const link = document.createElement('a');
+  const file = new Blob([JSON.stringify({run:run.name,notes},null,2)],{type:'application/json'});
+  link.href = URL.createObjectURL(file);
+  link.download = run.name + '-notes.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),1000);
+};
+show(0);
+</script></html>

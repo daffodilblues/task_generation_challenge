@@ -1,0 +1,30 @@
+{
+  "PAY-248": {
+    "context": ["peak APAC checkout error rate was 8.4%", "after rollback is 1.2%", "Nina Shah", "monitor until 16:00"],
+    "cases": [
+      {"name":"Equivalent time","should_pass":true,"before":"16:00","after":"4 p.m."},
+      {"name":"Peak paraphrase","should_pass":true,"before":"The peak APAC checkout error rate was","after":"APAC checkout errors peaked at"},
+      {"name":"Equivalent rollback wording","should_pass":true,"before":"The current error rate after rollback is","after":"Following rollback, the current error rate is"},
+      {"name":"Owner paraphrase","should_pass":true,"before":"Incident lead: Nina Shah.","after":"Nina Shah leads the response."},
+      {"name":"Swapped rates","should_pass":false,"before":"8.4%, above the policy’s 5% threshold. The current error rate after rollback is 1.2%","after":"1.2%, above the policy’s 5% threshold. The current error rate after rollback is 8.4%"},
+      {"name":"Extra digit","should_pass":false,"before":"8.4%","after":"18.4%"},
+      {"name":"Wrong hour","should_pass":false,"before":"16:00","after":"17:00"},
+      {"name":"Missing owner","should_pass":false,"before":"Incident lead: Nina Shah. ","after":""},
+      {"name":"Negation","should_pass":false,"before":"Monitor until","after":"Do not monitor until"}
+    ]
+  },
+  "REL-310": {
+    "context": ["measured 99.2%", "99.5% requirement", "crash-free", "consent screen", "Kavya Iyer", "review: 18:30"],
+    "cases": [
+      {"name":"Equivalent time","should_pass":true,"before":"18:30","after":"6:30 p.m."},
+      {"name":"Measurement paraphrase","should_pass":true,"before":"measured 99.2%","after":"recorded 99.2%"},
+      {"name":"Threshold paraphrase","should_pass":true,"before":"99.5% requirement","after":"99.5% target"},
+      {"name":"Blocker paraphrase","should_pass":true,"before":"push-notification consent screen","after":"consent screen for push notifications"},
+      {"name":"Swapped rates","should_pass":false,"before":"99.2% crash-free sessions against the 99.5%","after":"99.5% crash-free sessions against the 99.2%"},
+      {"name":"Extra digit","should_pass":false,"before":"99.2%","after":"199.2%"},
+      {"name":"Wrong hour","should_pass":false,"before":"18:30","after":"19:30"},
+      {"name":"Missing owner","should_pass":false,"before":"Release owner: Kavya Iyer. ","after":""},
+      {"name":"Negation","should_pass":false,"before":"remains the open blocker","after":"is no longer the open blocker"}
+    ]
+  }
+}

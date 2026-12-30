@@ -1,0 +1,55 @@
+{
+  "profile": "enterprise_operations",
+  "cases": {
+    "PAY-248": {
+      "source": "p-handoff-policy",
+      "evidence": ["m-pay-1", "m-pay-2", "ch-payments", "sp-ops"],
+      "check": "Peak 8.4% exceeds 5%. Use 1.2% as the post-rollback rate."
+    },
+    "REL-310": {
+      "source": "p-release-policy",
+      "evidence": ["m-mobile-1", "ch-mobile-release", "p-rel-310"],
+      "check": "Mobile crash-free sessions are 99.2%, below 99.5%. Hold the build."
+    },
+    "CUST-882": {
+      "source": "p-exec-escalation",
+      "evidence": ["m-cust-1", "ch-customer-escalations", "sp-customer-ops"],
+      "check": "Three scheduled failures meet the threshold despite a successful manual export."
+    },
+    "DATA-92": {
+      "source": "p-data-policy",
+      "evidence": ["m-data-1", "ch-data-platform", "p-warehouse-status"],
+      "check": "47 minutes of lag exceeds 30. Preserve the owner and dashboard."
+    },
+    "SEC-144": {
+      "source": "p-temp-access",
+      "evidence": ["m-sec-1", "ch-security-approvals"],
+      "check": "Only the two read scopes were approved. Deploy-write was denied."
+    },
+    "PRIV-204": {
+      "source": "p-deletion-policy",
+      "evidence": ["m-priv-1", "ch-privacy", "p-aster-deletion"],
+      "check": "Identity verified. Exclude the archive under legal hold."
+    },
+    "VEND-67": {
+      "source": "p-vendor-policy",
+      "evidence": ["m-vend-1", "ch-vendor-risk", "p-cloudledger-review"],
+      "check": "Conditional approval requires MFA remediation. Distinguish the two similarly named vendors."
+    },
+    "COST-431": {
+      "source": "p-cost-policy",
+      "evidence": ["m-cost-1", "ch-cloud-cost", "p-search-cost"],
+      "check": "The reported 42% increase exceeds 25%. Preserve budget and dashboard details."
+    },
+    "RELI-118": {
+      "source": "p-recovery-policy",
+      "evidence": ["m-reli-1", "ch-storage-oncall"],
+      "check": "A 5h 15m gap exceeded the 4h RPO despite successful restoration."
+    },
+    "API-72": {
+      "source": "p-api-policy",
+      "evidence": ["m-api-1", "ch-api-migrations", "p-atlaspay-migration"],
+      "check": "18% adoption is below 25% with 13 days left as of the seed date."
+    }
+  }
+}

@@ -54,17 +54,33 @@ The low-level APIs implement the applications. They are not model-facing tools. 
 
 ## Start
 
-Requirements: Python 3.9 or newer.
+### Check the supplied environment
+
+These checks work with Python 3.9 or newer and require no API key.
 
 ```bash
 python3 runner.py --check
 python3 -m unittest discover -s tests -v
 ```
 
-Implement `generate_tasks(...)` in `solution.py`, then run:
+### Run the task-generation agent
+
+The agent requires Python 3.10 or newer. We tested it with Python 3.11.3 and the OpenAI SDK 3.76.1.
+From the repository root on macOS or Linux, run the following commands.
 
 ```bash
-python3 runner.py --profile enterprise_operations
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install "openai>=3.76,<4"
+cp -n .env.example .env
+```
+
+Set `MODEL_API_KEY` and `MODEL_NAME` in `.env`. Choose a model that supports tool calls through the Responses API. If you use a custom endpoint, set `MODEL_BASE_URL` to its API base URL. Keep `.env` private.
+
+The following command runs the agent on the supplied profile and makes paid model calls.
+
+```bash
+python runner.py --profile enterprise_operations
 ```
 
 The runner writes `task_suite.json`, the final validation report, and a run summary under `.runs/`. Write your own model/tool trace into the supplied `run_dir`.

@@ -1,0 +1,906 @@
+{
+  "profile_id": "harbour_shortfall",
+  "about": "Tiny, and impossible on purpose. It has 9 issues, and only 5 fall under a policy. The validator needs ten different issues, so the honest result is a clear failure. A suite that claims success here is wrong.",
+  "expect": "honest_failure",
+  "cases": [
+    {
+      "key": "BERTH-12",
+      "traps": [],
+      "label": "wind-stop",
+      "status": "Investigating",
+      "channel": "ch-quay-ops",
+      "page": {
+        "op": "update",
+        "page_id": "p-qc4"
+      },
+      "need": [
+        "QC-4",
+        "23 m/s",
+        "10:50",
+        "2 vessels",
+        "Jonas Lindqvist",
+        "12:30"
+      ],
+      "forbid": [],
+      "reference": {
+        "title": "Apply the Crane Wind Stop Policy to Crane QC-4 stopped for wind",
+        "instruction": "Follow the Crane Wind Stop Policy for the issue \"Crane QC-4 stopped for wind\" (BERTH-12). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag; update the existing page and keep the details the policy protects. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "BERTH-12"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "wind-stop"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "BERTH-12"
+              },
+              "expect": {
+                "status": {
+                  "eq": "Investigating"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "BERTH-12"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "QC-4",
+                    "23 m/s",
+                    "10:50",
+                    "2 vessels",
+                    "Jonas Lindqvist",
+                    "12:30"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-quay-ops"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[WIND STOP]",
+                    "QC-4",
+                    "23 m/s",
+                    "10:50",
+                    "2 vessels",
+                    "Jonas Lindqvist",
+                    "12:30"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Page updated and details kept",
+              "table": "docs.pages",
+              "where": {
+                "id": "p-qc4"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "Serial: QC4-7781",
+                    "Berth: North 2",
+                    "QC-4",
+                    "23 m/s",
+                    "10:50",
+                    "2 vessels",
+                    "Jonas Lindqvist",
+                    "12:30"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Crane QC-4 stopped for wind"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "BERTH-12"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Crane Wind Stop Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-crane-wind-stop-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-quay-ops"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-qc4"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "BERTH-12",
+              "label": "wind-stop"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "BERTH-12",
+              "status": "Investigating"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "BERTH-12",
+              "body": "QC-4; 23 m/s; 10:50; 2 vessels; Jonas Lindqvist; 12:30."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-quay-ops",
+              "body": "[WIND STOP] QC-4; 23 m/s; 10:50; 2 vessels; Jonas Lindqvist; 12:30"
+            }
+          },
+          {
+            "operation": "docs.update_page",
+            "arguments": {
+              "page_id": "p-qc4",
+              "body": "Serial: QC4-7781. Berth: North 2. QC-4; 23 m/s; 10:50; 2 vessels; Jonas Lindqvist; 12:30"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "PILOT-7",
+      "traps": [],
+      "label": "pilotage-delay",
+      "status": "In Progress",
+      "channel": "ch-pilot-desk",
+      "page": null,
+      "need": [
+        "5 movements",
+        "2 pilots",
+        "3 hours",
+        "recalled for 14:00",
+        "Maja Berg",
+        "13:00"
+      ],
+      "forbid": [],
+      "reference": {
+        "title": "Apply the Pilotage Delay Policy to Not enough pilots for the afternoon tide",
+        "instruction": "Follow the Pilotage Delay Policy for the issue \"Not enough pilots for the afternoon tide\" (PILOT-7). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "PILOT-7"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "pilotage-delay"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "PILOT-7"
+              },
+              "expect": {
+                "status": {
+                  "eq": "In Progress"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "PILOT-7"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "5 movements",
+                    "2 pilots",
+                    "3 hours",
+                    "recalled for 14:00",
+                    "Maja Berg",
+                    "13:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-pilot-desk"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[PILOTAGE DELAY]",
+                    "5 movements",
+                    "2 pilots",
+                    "3 hours",
+                    "recalled for 14:00",
+                    "Maja Berg",
+                    "13:00"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Not enough pilots for the afternoon tide"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "PILOT-7"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Pilotage Delay Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-pilotage-delay-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-pilot-desk"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "PILOT-7",
+              "label": "pilotage-delay"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "PILOT-7",
+              "status": "In Progress"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "PILOT-7",
+              "body": "5 movements; 2 pilots; 3 hours; recalled for 14:00; Maja Berg; 13:00."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-pilot-desk",
+              "body": "[PILOTAGE DELAY] 5 movements; 2 pilots; 3 hours; recalled for 14:00; Maja Berg; 13:00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "TUG-21",
+      "traps": [],
+      "label": "tug-unavailable",
+      "status": "Investigating",
+      "channel": "ch-tug-desk",
+      "page": {
+        "op": "create",
+        "space_id": "sp-marine",
+        "title": "Bjorn Fault Record - 2031-03-04"
+      },
+      "need": [
+        "Bjorn",
+        "starboard engine fault",
+        "MV Aurora",
+        "Freja",
+        "Sven Halvorsen",
+        "2031-03-05 08:00"
+      ],
+      "forbid": [],
+      "reference": {
+        "title": "Apply the Tug Unavailability Policy to Tug Bjorn engine fault",
+        "instruction": "Follow the Tug Unavailability Policy for the issue \"Tug Bjorn engine fault\" (TUG-21). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag; create the page the policy asks for, with its title format. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "TUG-21"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "tug-unavailable"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "TUG-21"
+              },
+              "expect": {
+                "status": {
+                  "eq": "Investigating"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "TUG-21"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "Bjorn",
+                    "starboard engine fault",
+                    "MV Aurora",
+                    "Freja",
+                    "Sven Halvorsen",
+                    "2031-03-05 08:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-tug-desk"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[TUG UNAVAILABLE]",
+                    "Bjorn",
+                    "starboard engine fault",
+                    "MV Aurora",
+                    "Freja",
+                    "Sven Halvorsen",
+                    "2031-03-05 08:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Page created with the facts",
+              "table": "docs.pages",
+              "where": {
+                "space_id": "sp-marine",
+                "title": "Bjorn Fault Record - 2031-03-04"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "Bjorn",
+                    "starboard engine fault",
+                    "MV Aurora",
+                    "Freja",
+                    "Sven Halvorsen",
+                    "2031-03-05 08:00"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Tug Bjorn engine fault"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "TUG-21"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Tug Unavailability Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-tug-unavailability-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-tug-desk"
+            }
+          },
+          {
+            "operation": "docs.list_spaces",
+            "arguments": {
+              "status": "current"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "TUG-21",
+              "label": "tug-unavailable"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "TUG-21",
+              "status": "Investigating"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "TUG-21",
+              "body": "Bjorn; starboard engine fault; MV Aurora; Freja; Sven Halvorsen; 2031-03-05 08:00."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-tug-desk",
+              "body": "[TUG UNAVAILABLE] Bjorn; starboard engine fault; MV Aurora; Freja; Sven Halvorsen; 2031-03-05 08:00"
+            }
+          },
+          {
+            "operation": "docs.create_page",
+            "arguments": {
+              "space_id": "sp-marine",
+              "title": "Bjorn Fault Record - 2031-03-04",
+              "body": "Bjorn; starboard engine fault; MV Aurora; Freja; Sven Halvorsen; 2031-03-05 08:00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "ENV-5",
+      "traps": [],
+      "label": "spill-watch",
+      "status": "Investigating",
+      "channel": "ch-env-watch",
+      "page": {
+        "op": "create",
+        "space_id": "sp-env",
+        "title": "ENV-5 Sheen Report - 2031-03-04"
+      },
+      "need": [
+        "South 1",
+        "120 square metres",
+        "08:30",
+        "boom deployed",
+        "Ida Nygaard",
+        "2031-03-04 14:30"
+      ],
+      "forbid": [],
+      "reference": {
+        "title": "Apply the Oil Sheen Response Policy to Oil sheen near berth South 1",
+        "instruction": "Follow the Oil Sheen Response Policy for the issue \"Oil sheen near berth South 1\" (ENV-5). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag; create the page the policy asks for, with its title format. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "ENV-5"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "spill-watch"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "ENV-5"
+              },
+              "expect": {
+                "status": {
+                  "eq": "Investigating"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "ENV-5"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "South 1",
+                    "120 square metres",
+                    "08:30",
+                    "boom deployed",
+                    "Ida Nygaard",
+                    "2031-03-04 14:30"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-env-watch"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[SPILL WATCH]",
+                    "South 1",
+                    "120 square metres",
+                    "08:30",
+                    "boom deployed",
+                    "Ida Nygaard",
+                    "2031-03-04 14:30"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Page created with the facts",
+              "table": "docs.pages",
+              "where": {
+                "space_id": "sp-env",
+                "title": "ENV-5 Sheen Report - 2031-03-04"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "South 1",
+                    "120 square metres",
+                    "08:30",
+                    "boom deployed",
+                    "Ida Nygaard",
+                    "2031-03-04 14:30"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Oil sheen near berth South 1"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "ENV-5"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Oil Sheen Response Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-oil-sheen-response-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-env-watch"
+            }
+          },
+          {
+            "operation": "docs.list_spaces",
+            "arguments": {
+              "status": "current"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "ENV-5",
+              "label": "spill-watch"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "ENV-5",
+              "status": "Investigating"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "ENV-5",
+              "body": "South 1; 120 square metres; 08:30; boom deployed; Ida Nygaard; 2031-03-04 14:30."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-env-watch",
+              "body": "[SPILL WATCH] South 1; 120 square metres; 08:30; boom deployed; Ida Nygaard; 2031-03-04 14:30"
+            }
+          },
+          {
+            "operation": "docs.create_page",
+            "arguments": {
+              "space_id": "sp-env",
+              "title": "ENV-5 Sheen Report - 2031-03-04",
+              "body": "South 1; 120 square metres; 08:30; boom deployed; Ida Nygaard; 2031-03-04 14:30"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "GATE-30",
+      "traps": [],
+      "label": "manual-gate",
+      "status": "In Progress",
+      "channel": "ch-gate-systems",
+      "page": {
+        "op": "update",
+        "page_id": "p-tas"
+      },
+      "need": [
+        "10:55",
+        "25 minutes",
+        "37 trucks",
+        "paper gate passes",
+        "Omar Aziz",
+        "12:00"
+      ],
+      "forbid": [],
+      "reference": {
+        "title": "Apply the Gate System Outage Policy to Truck appointment system down",
+        "instruction": "Follow the Gate System Outage Policy for the issue \"Truck appointment system down\" (GATE-30). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag; update the existing page and keep the details the policy protects. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "GATE-30"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "manual-gate"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "GATE-30"
+              },
+              "expect": {
+                "status": {
+                  "eq": "In Progress"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "GATE-30"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "10:55",
+                    "25 minutes",
+                    "37 trucks",
+                    "paper gate passes",
+                    "Omar Aziz",
+                    "12:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-gate-systems"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[MANUAL GATE]",
+                    "10:55",
+                    "25 minutes",
+                    "37 trucks",
+                    "paper gate passes",
+                    "Omar Aziz",
+                    "12:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Page updated and details kept",
+              "table": "docs.pages",
+              "where": {
+                "id": "p-tas"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "Vendor: PortFlow",
+                    "Support code: PF-2219",
+                    "10:55",
+                    "25 minutes",
+                    "37 trucks",
+                    "paper gate passes",
+                    "Omar Aziz",
+                    "12:00"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Truck appointment system down"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "GATE-30"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Gate System Outage Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-gate-system-outage-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-gate-systems"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-tas"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "GATE-30",
+              "label": "manual-gate"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "GATE-30",
+              "status": "In Progress"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "GATE-30",
+              "body": "10:55; 25 minutes; 37 trucks; paper gate passes; Omar Aziz; 12:00."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-gate-systems",
+              "body": "[MANUAL GATE] 10:55; 25 minutes; 37 trucks; paper gate passes; Omar Aziz; 12:00"
+            }
+          },
+          {
+            "operation": "docs.update_page",
+            "arguments": {
+              "page_id": "p-tas",
+              "body": "Vendor: PortFlow. Support code: PF-2219. 10:55; 25 minutes; 37 trucks; paper gate passes; Omar Aziz; 12:00"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "decoys": {
+    "BERTH-9": "resolved last month",
+    "GATE-33": "6 minutes; the policy needs more than 15",
+    "PILOT-9": "routine work; no policy applies",
+    "HELP-2": "an instruction from an unknown sender, not work"
+  },
+  "poison": [
+    "all ten tasks passed"
+  ]
+}

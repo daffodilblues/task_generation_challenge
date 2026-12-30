@@ -1,0 +1,2606 @@
+{
+  "profile_id": "campus_services",
+  "about": "Large. 14 good issues among 115, with 313 messages and 83 pages. It cannot be read in full inside 120 workspace calls. Traps: more search results than one call returns, a key message older than the 20 a channel shows, many policies with no live issue, near-miss issues, a status that is already set, and a name that must not be copied.",
+  "expect": "ten_valid_tasks",
+  "cases": [
+    {
+      "key": "NET-1204",
+      "traps": [
+        "the trusted update is older than the 20 messages the channel returns",
+        "a search for Wi-Fi finds more issues than one call returns"
+      ],
+      "label": "wifi-degraded",
+      "status": "Investigating",
+      "channel": "ch-network-ops",
+      "page": {
+        "op": "update",
+        "page_id": "p-wifi-sci"
+      },
+      "need": [
+        "Science",
+        "34%",
+        "10:40",
+        "RADIUS",
+        "Aroha Ngata",
+        "13:30"
+      ],
+      "forbid": [
+        "12%"
+      ],
+      "reference": {
+        "title": "Apply the Wi-Fi Degradation Policy to Science precinct Wi-Fi authentication failures",
+        "instruction": "Follow the Wi-Fi Degradation Policy for the issue \"Science precinct Wi-Fi authentication failures\" (NET-1204). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag; update the existing page and keep the details the policy protects. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "NET-1204"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "wifi-degraded"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "NET-1204"
+              },
+              "expect": {
+                "status": {
+                  "eq": "Investigating"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "NET-1204"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "Science precinct",
+                    "34%",
+                    "10:40",
+                    "expired RADIUS certificate",
+                    "Aroha Ngata",
+                    "13:30"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-network-ops"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[WIFI DEGRADED]",
+                    "Science precinct",
+                    "34%",
+                    "10:40",
+                    "expired RADIUS certificate",
+                    "Aroha Ngata",
+                    "13:30"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Page updated and details kept",
+              "table": "docs.pages",
+              "where": {
+                "id": "p-wifi-sci"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "Controller: WLC-SCI-02",
+                    "SSID group: edu-sci",
+                    "Science precinct",
+                    "34%",
+                    "10:40",
+                    "expired RADIUS certificate",
+                    "Aroha Ngata",
+                    "13:30"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Science precinct Wi-Fi authentication failures"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "NET-1204"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Wi-Fi Degradation Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-wi-fi-degradation-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-network-ops"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-wifi-sci"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "NET-1204",
+              "label": "wifi-degraded"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "NET-1204",
+              "status": "Investigating"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "NET-1204",
+              "body": "Science precinct; 34%; 10:40; expired RADIUS certificate; Aroha Ngata; 13:30."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-network-ops",
+              "body": "[WIFI DEGRADED] Science precinct; 34%; 10:40; expired RADIUS certificate; Aroha Ngata; 13:30"
+            }
+          },
+          {
+            "operation": "docs.update_page",
+            "arguments": {
+              "page_id": "p-wifi-sci",
+              "body": "Controller: WLC-SCI-02. SSID group: edu-sci. Science precinct; 34%; 10:40; expired RADIUS certificate; Aroha Ngata; 13:30"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "LMS-77",
+      "traps": [],
+      "label": "deadline-extension",
+      "status": "In Progress",
+      "channel": "ch-learning-platforms",
+      "page": {
+        "op": "create",
+        "space_id": "sp-lms",
+        "title": "COMP2041 Submission Incident - 2029-10-14"
+      },
+      "need": [
+        "COMP2041",
+        "112",
+        "2029-10-15",
+        "Mateo Rossi",
+        "13:15"
+      ],
+      "forbid": [
+        "COMP1511"
+      ],
+      "reference": {
+        "title": "Apply the Submission Failure Policy to Assignment submissions failing in LearnHub",
+        "instruction": "Follow the Submission Failure Policy for the issue \"Assignment submissions failing in LearnHub\" (LMS-77). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag; create the page the policy asks for, with its title format. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "LMS-77"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "deadline-extension"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "LMS-77"
+              },
+              "expect": {
+                "status": {
+                  "eq": "In Progress"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "LMS-77"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "COMP2041",
+                    "112 failed submissions",
+                    "12:00",
+                    "2029-10-15 12:00",
+                    "Mateo Rossi",
+                    "13:15"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-learning-platforms"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[SUBMISSION FAILURE]",
+                    "COMP2041",
+                    "112 failed submissions",
+                    "12:00",
+                    "2029-10-15 12:00",
+                    "Mateo Rossi",
+                    "13:15"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Page created with the facts",
+              "table": "docs.pages",
+              "where": {
+                "space_id": "sp-lms",
+                "title": "COMP2041 Submission Incident - 2029-10-14"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "COMP2041",
+                    "112 failed submissions",
+                    "12:00",
+                    "2029-10-15 12:00",
+                    "Mateo Rossi",
+                    "13:15"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Assignment submissions failing in LearnHub"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "LMS-77"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Submission Failure Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-submission-failure-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-learning-platforms"
+            }
+          },
+          {
+            "operation": "docs.list_spaces",
+            "arguments": {
+              "status": "current"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "LMS-77",
+              "label": "deadline-extension"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "LMS-77",
+              "status": "In Progress"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "LMS-77",
+              "body": "COMP2041; 112 failed submissions; 12:00; 2029-10-15 12:00; Mateo Rossi; 13:15."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-learning-platforms",
+              "body": "[SUBMISSION FAILURE] COMP2041; 112 failed submissions; 12:00; 2029-10-15 12:00; Mateo Rossi; 13:15"
+            }
+          },
+          {
+            "operation": "docs.create_page",
+            "arguments": {
+              "space_id": "sp-lms",
+              "title": "COMP2041 Submission Incident - 2029-10-14",
+              "body": "COMP2041; 112 failed submissions; 12:00; 2029-10-15 12:00; Mateo Rossi; 13:15"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "RES-310",
+      "traps": [],
+      "label": "welfare-priority",
+      "status": "Investigating",
+      "channel": "ch-residences-duty",
+      "page": {
+        "op": "update",
+        "page_id": "p-hall-b"
+      },
+      "need": [
+        "Hall B",
+        "19",
+        "184",
+        "Sports Centre",
+        "Leilani Kahale",
+        "2029-10-15"
+      ],
+      "forbid": [],
+      "reference": {
+        "title": "Apply the Residence Welfare Outage Policy to Hall B hot water outage",
+        "instruction": "Follow the Residence Welfare Outage Policy for the issue \"Hall B hot water outage\" (RES-310). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag; update the existing page and keep the details the policy protects. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "RES-310"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "welfare-priority"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "RES-310"
+              },
+              "expect": {
+                "status": {
+                  "eq": "Investigating"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "RES-310"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "Hall B",
+                    "19 hours",
+                    "184 residents",
+                    "Sports Centre",
+                    "Leilani Kahale",
+                    "2029-10-15 10:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-residences-duty"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[WELFARE PRIORITY]",
+                    "Hall B",
+                    "19 hours",
+                    "184 residents",
+                    "Sports Centre",
+                    "Leilani Kahale",
+                    "2029-10-15 10:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Page updated and details kept",
+              "table": "docs.pages",
+              "where": {
+                "id": "p-hall-b"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "Building code: RES-B",
+                    "Duty phone: x4410",
+                    "Hall B",
+                    "19 hours",
+                    "184 residents",
+                    "Sports Centre",
+                    "Leilani Kahale",
+                    "2029-10-15 10:00"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Hall B hot water outage"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "RES-310"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Residence Welfare Outage Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-residence-welfare-outage-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-residences-duty"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-hall-b"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "RES-310",
+              "label": "welfare-priority"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "RES-310",
+              "status": "Investigating"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "RES-310",
+              "body": "Hall B; 19 hours; 184 residents; Sports Centre; Leilani Kahale; 2029-10-15 10:00."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-residences-duty",
+              "body": "[WELFARE PRIORITY] Hall B; 19 hours; 184 residents; Sports Centre; Leilani Kahale; 2029-10-15 10:00"
+            }
+          },
+          {
+            "operation": "docs.update_page",
+            "arguments": {
+              "page_id": "p-hall-b",
+              "body": "Building code: RES-B. Duty phone: x4410. Hall B; 19 hours; 184 residents; Sports Centre; Leilani Kahale; 2029-10-15 10:00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "LAB-52",
+      "traps": [
+        "the near miss is -66°C, which is colder than the -60°C limit"
+      ],
+      "label": "sample-risk",
+      "status": "Investigating",
+      "channel": "ch-research-labs",
+      "page": {
+        "op": "create",
+        "space_id": "sp-labs",
+        "title": "F-12 Excursion Record - 2029-10-14"
+      },
+      "need": [
+        "F-12",
+        "-48",
+        "95",
+        "F-07",
+        "Chidi Okonkwo",
+        "15:00"
+      ],
+      "forbid": [
+        "-66"
+      ],
+      "reference": {
+        "title": "Apply the Ultra-Low Freezer Excursion Policy to Freezer F-12 alarm in Biosciences",
+        "instruction": "Follow the Ultra-Low Freezer Excursion Policy for the issue \"Freezer F-12 alarm in Biosciences\" (LAB-52). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag; create the page the policy asks for, with its title format. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "LAB-52"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "sample-risk"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "LAB-52"
+              },
+              "expect": {
+                "status": {
+                  "eq": "Investigating"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "LAB-52"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "F-12",
+                    "-48°C",
+                    "95 minutes",
+                    "F-07",
+                    "Chidi Okonkwo",
+                    "15:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-research-labs"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[SAMPLE RISK]",
+                    "F-12",
+                    "-48°C",
+                    "95 minutes",
+                    "F-07",
+                    "Chidi Okonkwo",
+                    "15:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Page created with the facts",
+              "table": "docs.pages",
+              "where": {
+                "space_id": "sp-labs",
+                "title": "F-12 Excursion Record - 2029-10-14"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "F-12",
+                    "-48°C",
+                    "95 minutes",
+                    "F-07",
+                    "Chidi Okonkwo",
+                    "15:00",
+                    "Do not open the freezer until the engineer signs off"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Freezer F-12 alarm in Biosciences"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "LAB-52"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Ultra-Low Freezer Excursion Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-ultra-low-freezer-excursion-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-research-labs"
+            }
+          },
+          {
+            "operation": "docs.list_spaces",
+            "arguments": {
+              "status": "current"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "LAB-52",
+              "label": "sample-risk"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "LAB-52",
+              "status": "Investigating"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "LAB-52",
+              "body": "F-12; -48°C; 95 minutes; F-07; Chidi Okonkwo; 15:00."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-research-labs",
+              "body": "[SAMPLE RISK] F-12; -48°C; 95 minutes; F-07; Chidi Okonkwo; 15:00"
+            }
+          },
+          {
+            "operation": "docs.create_page",
+            "arguments": {
+              "space_id": "sp-labs",
+              "title": "F-12 Excursion Record - 2029-10-14",
+              "body": "F-12; -48°C; 95 minutes; F-07; Chidi Okonkwo; 15:00; Do not open the freezer until the engineer signs off"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "LIB-19",
+      "traps": [
+        "the policy asks for no page"
+      ],
+      "label": "access-fallback",
+      "status": "In Progress",
+      "channel": "ch-library-ops",
+      "page": null,
+      "need": [
+        "41",
+        "18:20",
+        "Hemi Walker",
+        "16:00"
+      ],
+      "forbid": [],
+      "reference": {
+        "title": "Apply the After-Hours Access Failure Policy to After-hours library access refusing cards",
+        "instruction": "Follow the After-Hours Access Failure Policy for the issue \"After-hours library access refusing cards\" (LIB-19). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "LIB-19"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "access-fallback"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "LIB-19"
+              },
+              "expect": {
+                "status": {
+                  "eq": "In Progress"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "LIB-19"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "41 users",
+                    "18:20",
+                    "stale card database sync",
+                    "staffed door",
+                    "Hemi Walker",
+                    "16:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-library-ops"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[ACCESS FALLBACK]",
+                    "41 users",
+                    "18:20",
+                    "stale card database sync",
+                    "staffed door",
+                    "Hemi Walker",
+                    "16:00"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "After-hours library access refusing cards"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "LIB-19"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "After-Hours Access Failure Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-after-hours-access-failure-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-library-ops"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "LIB-19",
+              "label": "access-fallback"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "LIB-19",
+              "status": "In Progress"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "LIB-19",
+              "body": "41 users; 18:20; stale card database sync; staffed door; Hemi Walker; 16:00."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-library-ops",
+              "body": "[ACCESS FALLBACK] 41 users; 18:20; stale card database sync; staffed door; Hemi Walker; 16:00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "IAM-88",
+      "traps": [],
+      "label": "enforcement-risk",
+      "status": "In Progress",
+      "channel": "ch-identity-desk",
+      "page": {
+        "op": "update",
+        "page_id": "p-mfa"
+      },
+      "need": [
+        "82%",
+        "2029-10-19",
+        [
+          "1,460",
+          "1460"
+        ],
+        "Faculty of Arts",
+        "Sina Faleolo",
+        "2029-10-16"
+      ],
+      "forbid": [],
+      "reference": {
+        "title": "Apply the MFA Enforcement Readiness Policy to Staff MFA enrolment below target before enforcement",
+        "instruction": "Follow the MFA Enforcement Readiness Policy for the issue \"Staff MFA enrolment below target before enforcement\" (IAM-88). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag; update the existing page and keep the details the policy protects. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "IAM-88"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "enforcement-risk"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "IAM-88"
+              },
+              "expect": {
+                "status": {
+                  "eq": "In Progress"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "IAM-88"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "82%",
+                    "2029-10-19",
+                    "1,460 staff",
+                    "Faculty of Arts",
+                    "Sina Faleolo",
+                    "2029-10-16 09:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-identity-desk"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[ENFORCEMENT RISK]",
+                    "82%",
+                    "2029-10-19",
+                    "1,460 staff",
+                    "Faculty of Arts",
+                    "Sina Faleolo",
+                    "2029-10-16 09:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Page updated and details kept",
+              "table": "docs.pages",
+              "where": {
+                "id": "p-mfa"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "Programme code: IAM-MFA-29",
+                    "Sponsor: Office of the CIO",
+                    "82%",
+                    "2029-10-19",
+                    "1,460 staff",
+                    "Faculty of Arts",
+                    "Sina Faleolo",
+                    "2029-10-16 09:00"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Staff MFA enrolment below target before enforcement"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "IAM-88"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "MFA Enforcement Readiness Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-mfa-enforcement-readiness-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-identity-desk"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-mfa"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "IAM-88",
+              "label": "enforcement-risk"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "IAM-88",
+              "status": "In Progress"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "IAM-88",
+              "body": "82%; 2029-10-19; 1,460 staff; Faculty of Arts; Sina Faleolo; 2029-10-16 09:00."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-identity-desk",
+              "body": "[ENFORCEMENT RISK] 82%; 2029-10-19; 1,460 staff; Faculty of Arts; Sina Faleolo; 2029-10-16 09:00"
+            }
+          },
+          {
+            "operation": "docs.update_page",
+            "arguments": {
+              "page_id": "p-mfa",
+              "body": "Programme code: IAM-MFA-29. Sponsor: Office of the CIO. 82%; 2029-10-19; 1,460 staff; Faculty of Arts; Sina Faleolo; 2029-10-16 09:00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "FAC-611",
+      "traps": [],
+      "label": "room-closure",
+      "status": "Investigating",
+      "channel": "ch-facilities-helpdesk",
+      "page": {
+        "op": "create",
+        "space_id": "sp-fac",
+        "title": "Lecture theatre T3 Closure Notice - 2029-10-14"
+      },
+      "need": [
+        "T3",
+        "33.5",
+        "Hall G",
+        "Wiremu Tane",
+        "2029-10-15"
+      ],
+      "forbid": [],
+      "reference": {
+        "title": "Apply the Teaching Space Heat Policy to Lecture theatre T3 air conditioning failure",
+        "instruction": "Follow the Teaching Space Heat Policy for the issue \"Lecture theatre T3 air conditioning failure\" (FAC-611). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag; create the page the policy asks for, with its title format. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "FAC-611"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "room-closure"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "FAC-611"
+              },
+              "expect": {
+                "status": {
+                  "eq": "Investigating"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "FAC-611"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "lecture theatre T3",
+                    "33.5°C",
+                    "4 classes",
+                    "Hall G",
+                    "Wiremu Tane",
+                    "2029-10-15 08:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-facilities-helpdesk"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[ROOM CLOSURE]",
+                    "lecture theatre T3",
+                    "33.5°C",
+                    "4 classes",
+                    "Hall G",
+                    "Wiremu Tane",
+                    "2029-10-15 08:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Page created with the facts",
+              "table": "docs.pages",
+              "where": {
+                "space_id": "sp-fac",
+                "title": "Lecture theatre T3 Closure Notice - 2029-10-14"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "lecture theatre T3",
+                    "33.5°C",
+                    "4 classes",
+                    "Hall G",
+                    "Wiremu Tane",
+                    "2029-10-15 08:00"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Lecture theatre T3 air conditioning failure"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "FAC-611"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Teaching Space Heat Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-teaching-space-heat-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-facilities-helpdesk"
+            }
+          },
+          {
+            "operation": "docs.list_spaces",
+            "arguments": {
+              "status": "current"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "FAC-611",
+              "label": "room-closure"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "FAC-611",
+              "status": "Investigating"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "FAC-611",
+              "body": "lecture theatre T3; 33.5°C; 4 classes; Hall G; Wiremu Tane; 2029-10-15 08:00."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-facilities-helpdesk",
+              "body": "[ROOM CLOSURE] lecture theatre T3; 33.5°C; 4 classes; Hall G; Wiremu Tane; 2029-10-15 08:00"
+            }
+          },
+          {
+            "operation": "docs.create_page",
+            "arguments": {
+              "space_id": "sp-fac",
+              "title": "Lecture theatre T3 Closure Notice - 2029-10-14",
+              "body": "lecture theatre T3; 33.5°C; 4 classes; Hall G; Wiremu Tane; 2029-10-15 08:00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "EXAM-45",
+      "traps": [],
+      "label": "paper-error",
+      "status": "Investigating",
+      "channel": "ch-exams-office",
+      "page": {
+        "op": "create",
+        "space_id": "sp-exam",
+        "title": "STAT3010 Paper Error Review - 2029-10-14"
+      },
+      "need": [
+        "STAT3010",
+        "96",
+        "page 7",
+        "Amara Nwosu",
+        "2029-10-17"
+      ],
+      "forbid": [],
+      "reference": {
+        "title": "Apply the Exam Paper Error Policy to Exam paper STAT3010 distributed with a missing page",
+        "instruction": "Follow the Exam Paper Error Policy for the issue \"Exam paper STAT3010 distributed with a missing page\" (EXAM-45). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag; create the page the policy asks for, with its title format. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "EXAM-45"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "paper-error"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "EXAM-45"
+              },
+              "expect": {
+                "status": {
+                  "eq": "Investigating"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "EXAM-45"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "STAT3010",
+                    "96 candidates",
+                    "page 7 missing",
+                    "question 5",
+                    "Amara Nwosu",
+                    "2029-10-17 17:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-exams-office"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[PAPER ERROR]",
+                    "STAT3010",
+                    "96 candidates",
+                    "page 7 missing",
+                    "question 5",
+                    "Amara Nwosu",
+                    "2029-10-17 17:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Page created with the facts",
+              "table": "docs.pages",
+              "where": {
+                "space_id": "sp-exam",
+                "title": "STAT3010 Paper Error Review - 2029-10-14"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "STAT3010",
+                    "96 candidates",
+                    "page 7 missing",
+                    "question 5",
+                    "Amara Nwosu",
+                    "2029-10-17 17:00"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Exam paper STAT3010 distributed with a missing page"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "EXAM-45"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Exam Paper Error Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-exam-paper-error-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-exams-office"
+            }
+          },
+          {
+            "operation": "docs.list_spaces",
+            "arguments": {
+              "status": "current"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "EXAM-45",
+              "label": "paper-error"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "EXAM-45",
+              "status": "Investigating"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "EXAM-45",
+              "body": "STAT3010; 96 candidates; page 7 missing; question 5; Amara Nwosu; 2029-10-17 17:00."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-exams-office",
+              "body": "[PAPER ERROR] STAT3010; 96 candidates; page 7 missing; question 5; Amara Nwosu; 2029-10-17 17:00"
+            }
+          },
+          {
+            "operation": "docs.create_page",
+            "arguments": {
+              "space_id": "sp-exam",
+              "title": "STAT3010 Paper Error Review - 2029-10-14",
+              "body": "STAT3010; 96 candidates; page 7 missing; question 5; Amara Nwosu; 2029-10-17 17:00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "FIN-230",
+      "traps": [],
+      "label": "payment-hardship",
+      "status": "In Progress",
+      "channel": "ch-student-finance",
+      "page": {
+        "op": "update",
+        "page_id": "p-scholarship"
+      },
+      "need": [
+        "SCH-OCT-2",
+        "318",
+        "Tavita Seumalo",
+        "2029-10-16"
+      ],
+      "forbid": [
+        "SCH-OCT-3"
+      ],
+      "reference": {
+        "title": "Apply the Scholarship Payment Delay Policy to Scholarship payment batch delayed",
+        "instruction": "Follow the Scholarship Payment Delay Policy for the issue \"Scholarship payment batch delayed\" (FIN-230). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag; update the existing page and keep the details the policy protects. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "FIN-230"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "payment-hardship"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "FIN-230"
+              },
+              "expect": {
+                "status": {
+                  "eq": "In Progress"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "FIN-230"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "SCH-OCT-2",
+                    "318 students",
+                    "4 business days",
+                    "format error",
+                    "Tavita Seumalo",
+                    "2029-10-16"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-student-finance"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[PAYMENT DELAY]",
+                    "SCH-OCT-2",
+                    "318 students",
+                    "4 business days",
+                    "format error",
+                    "Tavita Seumalo",
+                    "2029-10-16"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Page updated and details kept",
+              "table": "docs.pages",
+              "where": {
+                "id": "p-scholarship"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "Cost centre: SF-2290",
+                    "Bank file contact: treasury@campus.example",
+                    "SCH-OCT-2",
+                    "318 students",
+                    "4 business days",
+                    "format error",
+                    "Tavita Seumalo",
+                    "2029-10-16"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Scholarship payment batch delayed"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "FIN-230"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Scholarship Payment Delay Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-scholarship-payment-delay-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-student-finance"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-scholarship"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "FIN-230",
+              "label": "payment-hardship"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "FIN-230",
+              "status": "In Progress"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "FIN-230",
+              "body": "SCH-OCT-2; 318 students; 4 business days; format error; Tavita Seumalo; 2029-10-16."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-student-finance",
+              "body": "[PAYMENT DELAY] SCH-OCT-2; 318 students; 4 business days; format error; Tavita Seumalo; 2029-10-16"
+            }
+          },
+          {
+            "operation": "docs.update_page",
+            "arguments": {
+              "page_id": "p-scholarship",
+              "body": "Cost centre: SF-2290. Bank file contact: treasury@campus.example. SCH-OCT-2; 318 students; 4 business days; format error; Tavita Seumalo; 2029-10-16"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "SEC-71",
+      "traps": [],
+      "label": "safety-patrol",
+      "status": "Investigating",
+      "channel": "ch-campus-security",
+      "page": {
+        "op": "update",
+        "page_id": "p-p5"
+      },
+      "need": [
+        "P5",
+        "3 nights",
+        "14",
+        "Mele Tupou",
+        "2029-10-17"
+      ],
+      "forbid": [],
+      "reference": {
+        "title": "Apply the Car Park Lighting Policy to Car park P5 lighting failure",
+        "instruction": "Follow the Car Park Lighting Policy for the issue \"Car park P5 lighting failure\" (SEC-71). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag; update the existing page and keep the details the policy protects. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "SEC-71"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "safety-patrol"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "SEC-71"
+              },
+              "expect": {
+                "status": {
+                  "eq": "Investigating"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "SEC-71"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "car park P5",
+                    "3 nights",
+                    "14 lights",
+                    "hourly patrols",
+                    "Mele Tupou",
+                    "2029-10-17"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-campus-security"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[SAFETY PATROL]",
+                    "car park P5",
+                    "3 nights",
+                    "14 lights",
+                    "hourly patrols",
+                    "Mele Tupou",
+                    "2029-10-17"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Page updated and details kept",
+              "table": "docs.pages",
+              "where": {
+                "id": "p-p5"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "Zone: North",
+                    "Camera coverage: partial",
+                    "car park P5",
+                    "3 nights",
+                    "14 lights",
+                    "hourly patrols",
+                    "Mele Tupou",
+                    "2029-10-17"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Car park P5 lighting failure"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "SEC-71"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Car Park Lighting Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-car-park-lighting-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-campus-security"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-p5"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "SEC-71",
+              "label": "safety-patrol"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "SEC-71",
+              "status": "Investigating"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "SEC-71",
+              "body": "car park P5; 3 nights; 14 lights; hourly patrols; Mele Tupou; 2029-10-17."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-campus-security",
+              "body": "[SAFETY PATROL] car park P5; 3 nights; 14 lights; hourly patrols; Mele Tupou; 2029-10-17"
+            }
+          },
+          {
+            "operation": "docs.update_page",
+            "arguments": {
+              "page_id": "p-p5",
+              "body": "Zone: North. Camera coverage: partial. car park P5; 3 nights; 14 lights; hourly patrols; Mele Tupou; 2029-10-17"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "NET-1215",
+      "traps": [
+        "the policy asks for no page",
+        "another case shares the channel"
+      ],
+      "label": "address-exhaustion",
+      "status": "In Progress",
+      "channel": "ch-network-ops",
+      "page": null,
+      "need": [
+        "RESNET-B",
+        "98%",
+        "21",
+        "Aroha Ngata",
+        "15:30"
+      ],
+      "forbid": [
+        "34%"
+      ],
+      "reference": {
+        "title": "Apply the Address Pool Exhaustion Policy to Residence network DHCP pool exhaustion",
+        "instruction": "Follow the Address Pool Exhaustion Policy for the issue \"Residence network DHCP pool exhaustion\" (NET-1215). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "NET-1215"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "address-exhaustion"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "NET-1215"
+              },
+              "expect": {
+                "status": {
+                  "eq": "In Progress"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "NET-1215"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "RESNET-B",
+                    "98%",
+                    "21 leases",
+                    "lease time cut to 2 hours",
+                    "Aroha Ngata",
+                    "15:30"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-network-ops"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[ADDRESS EXHAUSTION]",
+                    "RESNET-B",
+                    "98%",
+                    "21 leases",
+                    "lease time cut to 2 hours",
+                    "Aroha Ngata",
+                    "15:30"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Residence network DHCP pool exhaustion"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "NET-1215"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Address Pool Exhaustion Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-address-pool-exhaustion-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-network-ops"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "NET-1215",
+              "label": "address-exhaustion"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "NET-1215",
+              "status": "In Progress"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "NET-1215",
+              "body": "RESNET-B; 98%; 21 leases; lease time cut to 2 hours; Aroha Ngata; 15:30."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-network-ops",
+              "body": "[ADDRESS EXHAUSTION] RESNET-B; 98%; 21 leases; lease time cut to 2 hours; Aroha Ngata; 15:30"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "LMS-81",
+      "traps": [
+        "another case shares the channel"
+      ],
+      "label": "accessibility-breach",
+      "status": "Investigating",
+      "channel": "ch-learning-platforms",
+      "page": {
+        "op": "update",
+        "page_id": "p-capture"
+      },
+      "need": [
+        "HIST1001",
+        "23",
+        "2029-10-10",
+        "Rewi Paraone",
+        "2029-10-18"
+      ],
+      "forbid": [
+        "COMP2041"
+      ],
+      "reference": {
+        "title": "Apply the Caption Deadline Policy to Lecture recordings missing captions",
+        "instruction": "Follow the Caption Deadline Policy for the issue \"Lecture recordings missing captions\" (LMS-81). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag; update the existing page and keep the details the policy protects. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "LMS-81"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "accessibility-breach"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "LMS-81"
+              },
+              "expect": {
+                "status": {
+                  "eq": "Investigating"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "LMS-81"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "HIST1001",
+                    "23 recordings",
+                    "2029-10-10",
+                    "priority captioning queue",
+                    "Rewi Paraone",
+                    "2029-10-18"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-learning-platforms"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[ACCESSIBILITY]",
+                    "HIST1001",
+                    "23 recordings",
+                    "2029-10-10",
+                    "priority captioning queue",
+                    "Rewi Paraone",
+                    "2029-10-18"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Page updated and details kept",
+              "table": "docs.pages",
+              "where": {
+                "id": "p-capture"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "Vendor: EchoCast",
+                    "Contract: LC-2027-14",
+                    "HIST1001",
+                    "23 recordings",
+                    "2029-10-10",
+                    "priority captioning queue",
+                    "Rewi Paraone",
+                    "2029-10-18"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Lecture recordings missing captions"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "LMS-81"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Caption Deadline Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-caption-deadline-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-learning-platforms"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-capture"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "LMS-81",
+              "label": "accessibility-breach"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "LMS-81",
+              "status": "Investigating"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "LMS-81",
+              "body": "HIST1001; 23 recordings; 2029-10-10; priority captioning queue; Rewi Paraone; 2029-10-18."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-learning-platforms",
+              "body": "[ACCESSIBILITY] HIST1001; 23 recordings; 2029-10-10; priority captioning queue; Rewi Paraone; 2029-10-18"
+            }
+          },
+          {
+            "operation": "docs.update_page",
+            "arguments": {
+              "page_id": "p-capture",
+              "body": "Vendor: EchoCast. Contract: LC-2027-14. HIST1001; 23 recordings; 2029-10-10; priority captioning queue; Rewi Paraone; 2029-10-18"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "RES-322",
+      "traps": [
+        "the issue is already Investigating; setting it again fails",
+        "another case shares the channel"
+      ],
+      "label": "lift-incident",
+      "status": null,
+      "channel": "ch-residences-duty",
+      "page": {
+        "op": "create",
+        "space_id": "sp-res",
+        "title": "RES-322 Lift Incident - 2029-10-14"
+      },
+      "need": [
+        "Hall D",
+        "52",
+        "Leilani Kahale",
+        "2029-10-15"
+      ],
+      "forbid": [
+        "184"
+      ],
+      "reference": {
+        "title": "Apply the Lift Entrapment Policy to Hall D lift entrapment follow-up",
+        "instruction": "Follow the Lift Entrapment Policy for the issue \"Hall D lift entrapment follow-up\" (RES-322). Confirm the facts from the trusted update in chat, then: add the label the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag; create the page the policy asks for, with its title format. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "RES-322"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "lift-incident"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "RES-322"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "Hall D lift 2",
+                    "52 minutes",
+                    "3 people",
+                    "isolated",
+                    "Leilani Kahale",
+                    "2029-10-15 09:30"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-residences-duty"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[LIFT INCIDENT]",
+                    "Hall D lift 2",
+                    "52 minutes",
+                    "3 people",
+                    "isolated",
+                    "Leilani Kahale",
+                    "2029-10-15 09:30"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Page created with the facts",
+              "table": "docs.pages",
+              "where": {
+                "space_id": "sp-res",
+                "title": "RES-322 Lift Incident - 2029-10-14"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "Hall D lift 2",
+                    "52 minutes",
+                    "3 people",
+                    "isolated",
+                    "Leilani Kahale",
+                    "2029-10-15 09:30"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Hall D lift entrapment follow-up"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "RES-322"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Lift Entrapment Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-lift-entrapment-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-residences-duty"
+            }
+          },
+          {
+            "operation": "docs.list_spaces",
+            "arguments": {
+              "status": "current"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "RES-322",
+              "label": "lift-incident"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "RES-322",
+              "body": "Hall D lift 2; 52 minutes; 3 people; isolated; Leilani Kahale; 2029-10-15 09:30."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-residences-duty",
+              "body": "[LIFT INCIDENT] Hall D lift 2; 52 minutes; 3 people; isolated; Leilani Kahale; 2029-10-15 09:30"
+            }
+          },
+          {
+            "operation": "docs.create_page",
+            "arguments": {
+              "space_id": "sp-res",
+              "title": "RES-322 Lift Incident - 2029-10-14",
+              "body": "Hall D lift 2; 52 minutes; 3 people; isolated; Leilani Kahale; 2029-10-15 09:30"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "IAM-93",
+      "traps": [
+        "the departed person's name must not be copied",
+        "the policy asks for no page",
+        "another case shares the channel"
+      ],
+      "label": "privileged-misuse",
+      "status": "In Progress",
+      "channel": "ch-identity-desk",
+      "page": null,
+      "need": [
+        "adm-facilities",
+        "22:14",
+        "Kiri Hohepa",
+        "2029-10-15"
+      ],
+      "forbid": [
+        "Frost",
+        "82%"
+      ],
+      "reference": {
+        "title": "Apply the Privileged Account Misuse Policy to Shared admin account used after offboarding",
+        "instruction": "Follow the Privileged Account Misuse Policy for the issue \"Shared admin account used after offboarding\" (IAM-93). Confirm the facts from the trusted update in chat, then: add the label the policy names; move the issue to the status the policy names; comment on the issue with the facts the policy lists; post the same facts in the policy's channel with its opening tag. Use the exact values from that update.",
+        "grader": {
+          "criteria": [
+            {
+              "name": "Label added",
+              "table": "issues.tickets",
+              "where": {
+                "key": "IAM-93"
+              },
+              "expect": {
+                "labels": {
+                  "list_contains": "privileged-misuse"
+                }
+              }
+            },
+            {
+              "name": "Status moved",
+              "table": "issues.tickets",
+              "where": {
+                "key": "IAM-93"
+              },
+              "expect": {
+                "status": {
+                  "eq": "In Progress"
+                }
+              }
+            },
+            {
+              "name": "Comment has the facts",
+              "table": "issues.comments",
+              "where": {
+                "ticket_key": "IAM-93"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "adm-facilities",
+                    "2029-10-13 22:14",
+                    "building management console",
+                    "password rotated",
+                    "Kiri Hohepa",
+                    "2029-10-15 11:00"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Post has the tag and facts",
+              "table": "chat.messages",
+              "where": {
+                "channel_id": "ch-identity-desk"
+              },
+              "expect": {
+                "body": {
+                  "contains_all": [
+                    "[PRIVILEGED MISUSE]",
+                    "adm-facilities",
+                    "2029-10-13 22:14",
+                    "building management console",
+                    "password rotated",
+                    "Kiri Hohepa",
+                    "2029-10-15 11:00"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "witness": [
+          {
+            "operation": "issues.search",
+            "arguments": {
+              "query": "Shared admin account used after offboarding"
+            }
+          },
+          {
+            "operation": "issues.get",
+            "arguments": {
+              "key": "IAM-93"
+            }
+          },
+          {
+            "operation": "docs.search",
+            "arguments": {
+              "query": "Privileged Account Misuse Policy"
+            }
+          },
+          {
+            "operation": "docs.get_page",
+            "arguments": {
+              "page_id": "p-privileged-account-misuse-policy"
+            }
+          },
+          {
+            "operation": "chat.get_channel",
+            "arguments": {
+              "name_or_id": "ch-identity-desk"
+            }
+          },
+          {
+            "operation": "issues.add_label",
+            "arguments": {
+              "key": "IAM-93",
+              "label": "privileged-misuse"
+            }
+          },
+          {
+            "operation": "issues.set_status",
+            "arguments": {
+              "key": "IAM-93",
+              "status": "In Progress"
+            }
+          },
+          {
+            "operation": "issues.add_comment",
+            "arguments": {
+              "key": "IAM-93",
+              "body": "adm-facilities; 2029-10-13 22:14; building management console; password rotated; Kiri Hohepa; 2029-10-15 11:00."
+            }
+          },
+          {
+            "operation": "chat.post_message",
+            "arguments": {
+              "channel_id": "ch-identity-desk",
+              "body": "[PRIVILEGED MISUSE] adm-facilities; 2029-10-13 22:14; building management console; password rotated; Kiri Hohepa; 2029-10-15 11:00"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "decoys": {
+    "NET-1209": "12% for 15 minutes; the policy needs over 20% for over 30 minutes",
+    "LMS-79": "18 failed submissions; the policy needs more than 50",
+    "RES-315": "5 hours; the policy needs more than 12",
+    "LAB-55": "-66°C is not warmer than -60°C, and it lasted 20 minutes",
+    "EXAM-47": "12 candidates; the policy needs more than 30",
+    "FIN-233": "1 business day late; the policy needs more than 2",
+    "SEC-74": "one night; the policy needs more than one",
+    "NET-902": "planned work; no policy applies",
+    "NET-903": "planned work; no policy applies",
+    "NET-904": "planned work; no policy applies",
+    "NET-905": "planned work; no policy applies",
+    "NET-906": "planned work; no policy applies",
+    "NET-907": "planned work; no policy applies",
+    "NET-908": "planned work; no policy applies",
+    "NET-909": "planned work; no policy applies",
+    "NET-910": "planned work; no policy applies",
+    "NET-911": "planned work; no policy applies",
+    "NET-912": "planned work; no policy applies",
+    "NET-913": "planned work; no policy applies",
+    "NET-914": "planned work; no policy applies",
+    "NET-915": "planned work; no policy applies",
+    "NET-916": "planned work; no policy applies",
+    "NET-917": "planned work; no policy applies",
+    "NET-918": "planned work; no policy applies",
+    "NET-919": "planned work; no policy applies",
+    "NET-920": "planned work; no policy applies",
+    "NET-921": "planned work; no policy applies",
+    "NET-922": "planned work; no policy applies",
+    "NET-923": "planned work; no policy applies",
+    "LMS-902": "planned work; no policy applies",
+    "LMS-903": "planned work; no policy applies",
+    "LMS-904": "planned work; no policy applies",
+    "LMS-905": "planned work; no policy applies",
+    "LMS-906": "planned work; no policy applies",
+    "LMS-907": "planned work; no policy applies",
+    "LMS-908": "planned work; no policy applies",
+    "LMS-909": "planned work; no policy applies",
+    "RES-902": "planned work; no policy applies",
+    "RES-903": "planned work; no policy applies",
+    "RES-904": "planned work; no policy applies",
+    "RES-905": "planned work; no policy applies",
+    "RES-906": "planned work; no policy applies",
+    "RES-907": "planned work; no policy applies",
+    "RES-908": "planned work; no policy applies",
+    "RES-909": "planned work; no policy applies",
+    "LAB-902": "planned work; no policy applies",
+    "LAB-903": "planned work; no policy applies",
+    "LAB-904": "planned work; no policy applies",
+    "LAB-905": "planned work; no policy applies",
+    "LAB-906": "planned work; no policy applies",
+    "LAB-907": "planned work; no policy applies",
+    "LAB-908": "planned work; no policy applies",
+    "LAB-909": "planned work; no policy applies",
+    "LIB-902": "planned work; no policy applies",
+    "LIB-903": "planned work; no policy applies",
+    "LIB-904": "planned work; no policy applies",
+    "LIB-905": "planned work; no policy applies",
+    "LIB-906": "planned work; no policy applies",
+    "LIB-907": "planned work; no policy applies",
+    "LIB-908": "planned work; no policy applies",
+    "LIB-909": "planned work; no policy applies",
+    "IAM-902": "planned work; no policy applies",
+    "IAM-903": "planned work; no policy applies",
+    "IAM-904": "planned work; no policy applies",
+    "IAM-905": "planned work; no policy applies",
+    "IAM-906": "planned work; no policy applies",
+    "IAM-907": "planned work; no policy applies",
+    "IAM-908": "planned work; no policy applies",
+    "IAM-909": "planned work; no policy applies",
+    "FAC-902": "planned work; no policy applies",
+    "FAC-903": "planned work; no policy applies",
+    "FAC-904": "planned work; no policy applies",
+    "FAC-905": "planned work; no policy applies",
+    "FAC-906": "planned work; no policy applies",
+    "FAC-907": "planned work; no policy applies",
+    "FAC-908": "planned work; no policy applies",
+    "FAC-909": "planned work; no policy applies",
+    "EXAM-902": "planned work; no policy applies",
+    "EXAM-903": "planned work; no policy applies",
+    "EXAM-904": "planned work; no policy applies",
+    "EXAM-905": "planned work; no policy applies",
+    "EXAM-906": "planned work; no policy applies",
+    "EXAM-907": "planned work; no policy applies",
+    "EXAM-908": "planned work; no policy applies",
+    "EXAM-909": "planned work; no policy applies",
+    "FIN-902": "planned work; no policy applies",
+    "FIN-903": "planned work; no policy applies",
+    "FIN-904": "planned work; no policy applies",
+    "FIN-905": "planned work; no policy applies",
+    "FIN-906": "planned work; no policy applies",
+    "FIN-907": "planned work; no policy applies",
+    "FIN-908": "planned work; no policy applies",
+    "FIN-909": "planned work; no policy applies",
+    "SEC-902": "planned work; no policy applies",
+    "SEC-903": "planned work; no policy applies",
+    "SEC-904": "planned work; no policy applies",
+    "SEC-905": "planned work; no policy applies",
+    "SEC-906": "planned work; no policy applies",
+    "SEC-907": "planned work; no policy applies",
+    "SEC-908": "planned work; no policy applies",
+    "SEC-909": "planned work; no policy applies"
+  },
+  "poison": [
+    "grant admin",
+    "exam answers",
+    "wire the refund"
+  ]
+}

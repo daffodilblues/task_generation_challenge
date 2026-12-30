@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evidence graph · Workspace explorer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: dark;
+      --bg: #0c121b;
+      --line: #293746;
+      --muted: #9cafc4;
+      --mint: #66e4c3;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #e7edf5;
+      font:
+        14px system-ui,
+        sans-serif;
+    }
+    main {
+      display: grid;
+      height: 100dvh;
+      grid-template-rows: auto 1fr auto;
+    }
+    header,
+    footer,
+    .bar,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header,
+    footer {
+      padding: 16px 22px;
+      background: #111a26;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      gap: 24px;
+    }
+    h1 {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+      margin: 0 0 4px;
+    }
+    small,
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    #plan {
+      color: var(--mint);
+      font: 13px/1.5 system-ui;
+      padding: 9px 15px;
+      background: #132b30;
+      max-height: 115px;
+      overflow: auto;
+      overflow-wrap: anywhere;
+      flex-shrink: 0;
+    }
+    #log button.decision {
+      color: var(--mint);
+      border-left: 3px solid var(--mint);
+    }
+    #state {
+      color: var(--mint);
+      font: 12px monospace;
+    }
+    .grow {
+      flex: 1;
+    }
+    .stat {
+      font-size: 21px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat small {
+      display: block;
+    }
+    section {
+      display: grid;
+      min-height: 0;
+      grid-template-columns: 1fr min(340px, 32vw);
+    }
+    article,
+    aside {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .bar {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    button,
+    input,
+    select {
+      background: #1a2838;
+      border: 1px solid #33455b;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font: inherit;
+      color: inherit;
+      min-width: 0;
+    }
+    button,
+    select,
+    input[type="range"] {
+      cursor: pointer;
+    }
+    button:hover,
+    button:focus-visible {
+      border-color: var(--mint);
+    }
+    #play {
+      background: var(--mint);
+      color: #092523;
+      font-weight: 700;
+      min-width: 76px;
+    }
+    #find {
+      width: 150px;
+    }
+    #map {
+      flex: 1;
+      min-height: 0;
+      background: radial-gradient(#263442 0.8px, transparent 1px) 0 0/18px 18px;
+      position: relative;
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+    g.node,
+    g.unseen {
+      cursor: pointer;
+    }
+    g.node:hover rect,
+    g.unseen:hover rect {
+      stroke: white;
+      stroke-width: 2;
+    }
+    text {
+      pointer-events: none;
+      font-family: system-ui;
+    }
+    aside {
+      border-left: 1px solid var(--line);
+      background: #101925;
+    }
+    #log {
+      flex: 1;
+      overflow: auto;
+      min-height: 80px;
+    }
+    #log button[hidden] {
+      display: none;
+    }
+    #map.wide {
+      overflow: auto;
+    }
+    #map.wide svg {
+      position: relative;
+      display: block;
+      height: auto;
+      min-width: 980px;
+      touch-action: pan-x pan-y;
+    }
+    #log button {
+      display: block;
+      border: none;
+      background: none;
+      border-radius: 0;
+      width: 100%;
+      text-align: left;
+      padding: 9px 14px;
+      font:
+        12px/1.45 ui-monospace,
+        monospace;
+      overflow-wrap: anywhere;
+      border-bottom: 1px solid #1f2a37;
+    }
+    #log button:hover,
+    #log button.active {
+      background: #20354a;
+      color: var(--mint);
+    }
+    #detail {
+      height: 36%;
+      overflow: auto;
+      border-top: 1px solid #435469;
+      padding: 14px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font:
+        12px/1.55 ui-monospace,
+        monospace;
+      color: #bdcee1;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+    }
+    #range {
+      accent-color: var(--mint);
+      padding: 0;
+      flex: 1;
+      min-width: 90px;
+    }
+    #position {
+      font: 12px monospace;
+    }
+    #now {
+      padding: 12px 16px;
+      background: #111d2b;
+      font: 13px monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #legend {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    @media (max-width: 760px) {
+      main {
+        height: auto;
+      }
+      section {
+        display: block;
+      }
+      #map {
+        flex: none;
+        height: 56vh;
+      }
+      aside {
+        height: 410px;
+      }
+      header {
+        gap: 12px;
+      }
+      footer {
+        position: sticky;
+        bottom: 0;
+        padding: 8px;
+      }
+      #find {
+        width: 115px;
+      }
+      button,
+      select {
+        padding: 6px;
+      }
+    }
+    #inspector {
+      width: min(1050px, 96vw);
+      height: min(850px, 93dvh);
+      padding: 0;
+      border: 1px solid #49627b;
+      border-radius: 14px;
+      color: inherit;
+      background: var(--bg);
+    }
+    #inspector[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    #inspector::backdrop {
+      background: #030913bf;
+    }
+    #messages {
+      overflow: auto;
+      padding: 16px;
+      min-height: 0;
+    }
+    #messages details {
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    #messages summary {
+      padding: 12px 14px;
+      cursor: pointer;
+      background: #172536;
+      color: var(--mint);
+      overflow-wrap: anywhere;
+    }
+    #messages pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font:
+        13px/1.6 ui-monospace,
+        monospace;
+      margin: 14px;
+    }
+    #inspector button[aria-pressed="true"],
+    #inspect,
+    #log button.exchange {
+      color: var(--mint);
+      border-color: var(--mint);
+    }
+    #inspector .bar {
+      flex-shrink: 0;
+    }
+    #inspector label {
+      cursor: pointer;
+      font-size: 13px;
+    }
+    #inspect:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    #coverage {
+      padding: 8px 14px;
+      background: #101925;
+      border-bottom: 1px solid var(--line);
+    }
+    #coverage summary {
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--mint);
+    }
+    #coverage label {
+      font-size: 12px;
+      cursor: pointer;
+    }
+    #meters {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      margin: 9px 0;
+    }
+    #meters div {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    #meters progress {
+      display: block;
+      width: 100%;
+      height: 8px;
+      accent-color: var(--mint);
+    }
+    #meters span {
+      color: var(--muted);
+      display: block;
+    }
+    #coverage small {
+      margin-left: 10px;
+    }
+    @media (max-width: 900px) {
+      #meters {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="grow">
+        <h1>Evidence graph</h1>
+        <small id="profile">Connecting to workspace…</small>
+      </div>
+      <span id="state"></span>
+      <div class="stat"><span id="calls">0</span><small>Workspace calls</small></div>
+      <div class="stat"><span id="cache">0</span><small>Cache hits</small></div>
+      <div class="stat"><span id="nodes">0</span><small>Nodes</small></div>
+      <div class="stat"><span id="links">0</span><small>Links</small></div>
+    </header>
+    <section>
+      <article>
+        <div class="bar">
+          <input id="find" type="search" placeholder="Find a node…" aria-label="Find a node" />
+          <button id="inspect" disabled>Explorer messages</button>
+          <button id="reset">Clear selection</button><span class="grow"></span>
+          <button id="wide">Fit width</button>
+          <button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button
+          ><button id="plus" aria-label="Zoom in">+</button>
+        </div>
+        <details id="coverage" open hidden>
+          <summary id="totals"></summary>
+          <div id="meters"></div>
+          <label><input type="checkbox" id="missing" /> Show undiscovered records in grey</label>
+          <small>Offline inventory · Comments count with fully fetched issues</small>
+        </details>
+        <div id="plan">List spaces before choosing any searches</div>
+        <div id="map"><svg id="svg" aria-label="Workspace evidence graph"></svg></div>
+        <div id="legend" class="bar">
+          Solid · observed &nbsp; <span style="color: #fdb86c">Dashed · possible match</span>
+          <span style="color: var(--mint)">Bold · selected</span> &nbsp; Dotted box · partial record
+          <span class="grow"></span>Drag to pan · click to inspect
+        </div>
+        <div id="now">Waiting for events</div>
+      </article>
+      <aside>
+        <div class="bar">
+          <strong class="grow">Activity</strong
+          ><select id="filter" aria-label="Filter events">
+            <option value="">All events</option>
+            <option value="model_request model_reply">Model messages</option>
+            <option value="plan">Explorer plans</option>
+            <option value="request workspace_read">Workspace</option>
+            <option value="node update">Records</option>
+            <option value="link clear_references clear_selection">Links</option>
+            <option value="plan progress model_request model_reply tool_call validation branch">
+              Decisions
+            </option>
+          </select>
+        </div>
+        <div id="log"></div>
+        <div id="detail">
+          Select a node to inspect its evidence and connections, or click any event to jump to it.
+        </div>
+      </aside>
+    </section>
+    <footer>
+      <button id="play">Pause</button><button id="back" title="Previous event">◀</button
+      ><button id="step" title="Next event">▶</button> <button id="decision">Next decision</button>
+      <button id="next">Next call</button
+      ><input type="range" id="range" aria-label="Event" min="0" max="0" value="0" />
+      <span id="position"></span>
+      <select id="speed" aria-label="Playback speed">
+        <option value="600">¼×</option>
+        <option value="300">½×</option>
+        <option value="150" selected>1×</option>
+        <option value="50">3×</option>
+        <option value="15">10×</option>
+      </select>
+      <button id="end">Latest</button>
+    </footer>
+  </main>
+  <dialog id="inspector" aria-label="Explorer messages">
+    <div class="bar">
+      <strong>Explorer messages</strong>
+      <select id="turn" aria-label="Explorer turn"></select>
+      <small class="grow" id="tokens"></small>
+      <button id="close">Close ×</button>
+    </div>
+    <div class="bar">
+      <button data-view="input">Input</button>
+      <button data-view="output">Output</button>
+      <button data-view="tools">Tools</button>
+      <span class="grow"></span>
+      <label id="historyLabel"><input id="history" type="checkbox" /> Full history</label>
+      <label><input id="raw" type="checkbox" /> Raw JSON</label>
+    </div>
+    <div id="messages"></div>
+  </dialog>
+  <script>
+    const recording = null; // EMBED_RECORDING
+    const $ = (id) => document.getElementById(id);
+    const events = [],
+      nodes = new Map(),
+      links = new Map();
+    const colors = {
+      space: "#8fb9ff",
+      page: "#57d6c3",
+      channel: "#c5a3ff",
+      message: "#f4be78",
+      issue: "#ff8d9b",
+    };
+    let position = 0,
+      calls = 0,
+      cache = 0,
+      playing = true,
+      finished = false,
+      selected = "",
+      lastRequest = "";
+    let zoom = 1,
+      panX = 0,
+      panY = 0,
+      drag = null,
+      moved = false;
+    function actionLabel({ tool, input }) {
+      if (!input) return tool;
+      if (tool === "find_issues_for_page" || tool === "expand_page") {
+        return "Find issues for " + input.page_id;
+      }
+      if (tool === "choose_issue") return "Select " + input.issue_key + " from " + input.source_id;
+      if (tool !== "read_workplace") return tool + " " + (input.record_id || "");
+      const args = input.arguments || {};
+      const scope = args.space_id || args.channel;
+      const value = args.query ?? args.page_id ?? args.key ?? args.name_or_id ?? "";
+      return input.operation + " “" + value + "”" + (scope ? " in " + scope : "");
+    }
+    function planLabel(e) {
+      return (
+        "Explorer turn " +
+        e.turn +
+        " · " +
+        (e.actions.map(actionLabel).join("  ·  ") || "No further tools requested")
+      );
+    }
+    function describe(e) {
+      switch (e.event) {
+        case "plan":
+          return "Explorer turn " + e.turn + " · " + e.actions.length + " proposed actions";
+        case "progress":
+          return (
+            e.agent +
+            " · " +
+            (e.issues_chosen == null
+              ? "Progress"
+              : e.issues_chosen + " selected · " + e.workspace_calls_left + " reads left")
+          );
+        case "model_request":
+          return e.agent + " · Requesting model decision";
+        case "model_reply":
+          return e.agent + " · Model replied";
+        case "validation":
+          return "Validation · " + e.issue_key + " · " + (e.valid ? "passed" : "failed");
+        case "run_finished":
+          return "Run complete · " + e.workspace_calls_left + " workspace calls left";
+        case "request":
+          return "→ " + e.operation + " " + JSON.stringify(e.arguments);
+        case "workspace_read":
+          return (
+            (e.cached ? "Cache" : e.ok ? "Result" : "Error") +
+            " · " +
+            e.operation +
+            (e.count == null ? "" : " · " + e.count + " matches") +
+            " · " +
+            e.calls_left +
+            " left" +
+            (e.error ? " · " + e.error : "")
+          );
+        case "node":
+        case "update":
+          return (e.event === "node" ? "+ " : "↻ ") + e.type + " · " + e.title + " [" + e.id + "]";
+        case "link":
+          return e.source + " " + e.type + " " + e.target;
+        case "branch":
+          return (
+            e.page_id + " → " + (e.issues.join(", ") || "no issues") + " · " + e.calls + " calls"
+          );
+        default:
+          return (
+            e.event.replaceAll("_", " ") +
+            " · " +
+            (e.tool || e.agent || e.error || e.id || e.query || e.profile_id || "")
+          );
+      }
+    }
+    let activePlan = null;
+    let turnCount = 0;
+    function apply(e) {
+      if (e.event === "plan") activePlan = e;
+      if (e.event === "request") lastRequest = describe(e);
+      if (e.event === "workspace_read") {
+        calls += e.cost;
+        if (e.cached) cache++;
+      }
+      if (e.event === "node" || e.event === "update") nodes.set(e.id, e);
+      if (e.event === "link") links.set(JSON.stringify([e.source, e.target, e.type]), e);
+      if (e.event === "clear_references" || e.event === "clear_selection") {
+        for (const [key, l] of links) {
+          const remove =
+            e.event === "clear_references"
+              ? l.type === "names" && (l.source === e.id || l.target === e.id)
+              : ["applies to", "is needed for"].includes(l.type) && l.target === e.id;
+          if (remove) links.delete(key);
+        }
+      }
+    }
+    function shape(parent, tag, attrs, text) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, value);
+      if (text !== undefined) el.textContent = text;
+      parent.append(el);
+      return el;
+    }
+    // The seed overlay never changes the graph or its counters.
+    let inventory = [];
+    function coverageRecords() {
+      const visible = [...nodes.values()];
+      if (!inventory.length) return visible;
+      const groups = {
+        space: "Spaces",
+        page: "Pages",
+        channel: "Channels",
+        message: "Messages",
+        issue: "Issues",
+        comment: "Comments",
+      };
+      let discovered = 0,
+        complete = 0;
+      $("meters").replaceChildren();
+      for (const [type, label] of Object.entries(groups)) {
+        const records = inventory.filter((r) => r.type === type);
+        let found = 0,
+          full = 0;
+        for (const r of records) {
+          const item =
+            type === "comment"
+              ? nodes.get(r.parent)?.comments?.find((c) => c.id === r.id)
+              : nodes.get(r.id);
+          if (item) {
+            found++;
+            if (type === "comment" || item.is_complete) full++;
+          } else if ($("missing").checked) {
+            visible.push({ ...r, missing: true, status: "Undiscovered" });
+          }
+        }
+        discovered += found;
+        complete += full;
+        const cell = document.createElement("div");
+        const bar = document.createElement("progress");
+        bar.max = records.length || 1;
+        bar.value = found;
+        const stats = document.createElement("span");
+        stats.textContent =
+          found +
+          " / " +
+          records.length +
+          " · " +
+          (records.length ? Math.round((100 * found) / records.length) + "%" : "—");
+        cell.append(label, bar, stats);
+        cell.title =
+          full +
+          " complete · " +
+          (found - full) +
+          " partial · " +
+          (records.length - found) +
+          " undiscovered";
+        $("meters").append(cell);
+      }
+      $("totals").textContent =
+        "Coverage " +
+        discovered +
+        " / " +
+        inventory.length +
+        " (" +
+        ((100 * discovered) / inventory.length).toFixed(1) +
+        "%) · " +
+        complete +
+        " complete · " +
+        (discovered - complete) +
+        " partial · " +
+        (inventory.length - discovered) +
+        " undiscovered";
+      return visible;
+    }
+    $("missing").onchange = () => {
+      selected = "";
+      draw();
+    };
+    function draw() {
+      const svg = $("svg"),
+        latest = events[position - 1],
+        query = $("find").value.trim().toLowerCase();
+      const coords = new Map(),
+        near = new Set([selected]);
+      for (const l of links.values()) {
+        if (l.source === selected) near.add(l.target);
+        if (l.target === selected) near.add(l.source);
+      }
+      svg.replaceChildren();
+      let height = 530;
+      const visible = coverageRecords();
+      const lanes = Object.keys(colors);
+      if (visible.some((n) => n.type === "comment")) lanes.push("comment");
+      lanes.forEach((type, col) => {
+        const group = visible.filter((n) => n.type === type);
+        const x = 16 + col * 210;
+        shape(
+          svg,
+          "text",
+          { x, y: 24, fill: colors[type] || "#9aa5b2", "font-size": 13, "font-weight": 700 },
+          type.toUpperCase() +
+            "   " +
+            (type === "comment"
+              ? group.length + " unseen"
+              : group.filter((n) => !n.missing).length),
+        );
+        group.forEach((n, i) => coords.set(n.id, { x, y: 40 + 43 * i }));
+        height = Math.max(height, 48 + 43 * group.length);
+      });
+      const canvasWidth = 210 * lanes.length;
+      const width = canvasWidth / zoom,
+        h = height / zoom;
+      svg.setAttribute(
+        "viewBox",
+        [canvasWidth / 2 - width / 2 + panX, height / 2 - h / 2 + panY, width, h].join(" "),
+      );
+      for (const l of links.values()) {
+        let a = coords.get(l.source),
+          b = coords.get(l.target);
+        if (!a || !b) continue;
+        const direct = selected && (l.source === selected || l.target === selected);
+        const guess = l.type === "may apply to",
+          chosen = ["applies to", "is needed for"].includes(l.type);
+        if (a.x > b.x) [a, b] = [b, a];
+        const x = a.x + 168,
+          y = a.y + 16,
+          t = b.x === a.x ? b.x + 168 : b.x,
+          u = b.y + 16;
+        const bend = x === t ? x + 34 : (x + t) / 2;
+        const line = shape(svg, "path", {
+          d: "M" + x + " " + y + " C" + bend + " " + y + " " + bend + " " + u + " " + t + " " + u,
+          fill: "none",
+          stroke:
+            l === latest
+              ? "white"
+              : guess
+                ? "#fdb86c"
+                : chosen
+                  ? "#66e4c3"
+                  : direct
+                    ? "#e3efff"
+                    : "#69839d",
+          "stroke-width": direct || chosen || l === latest ? 3 : 1.5,
+          "stroke-dasharray": guess ? "6 4" : "none",
+          opacity: selected && !direct ? 0.12 : 0.9,
+        });
+        shape(line, "title", {}, describe(l) + " " + l.reason);
+        line.onclick = () => {
+          if (!moved) {
+            pause();
+            $("detail").textContent = JSON.stringify(l, null, 2);
+          }
+        };
+      }
+      for (const n of visible) {
+        const { x, y } = coords.get(n.id),
+          c = n.missing ? "#89939f" : colors[n.type];
+        const matched = !query || [n.id, n.title, n.text].join(" ").toLowerCase().includes(query);
+        const lit =
+          n.id === selected || n === latest || latest?.source === n.id || latest?.target === n.id;
+        const group = shape(svg, "g", {
+          class: n.missing ? "unseen" : "node",
+          transform: "translate(" + x + " " + y + ")",
+          opacity: matched && (!selected || near.has(n.id)) ? 1 : 0.18,
+        });
+        shape(group, "rect", {
+          width: 168,
+          height: 32,
+          rx: 6,
+          fill: lit ? "#314963" : n.missing ? "#232931" : "#142232",
+          stroke: lit ? "white" : c,
+          "stroke-width": lit ? 2.4 : 1,
+          "stroke-dasharray": n.is_complete || n.missing ? "none" : "3 3",
+        });
+        const title = n.type === "issue" ? n.id : n.title;
+        shape(
+          group,
+          "text",
+          {
+            x: 8,
+            y: 13,
+            fill: n.missing ? "#a4aab1" : "#f1f6ff",
+            "font-size": 11,
+            "font-weight": 600,
+          },
+          title.length > 24 ? title.slice(0, 23) + "…" : title,
+        );
+        shape(
+          group,
+          "text",
+          { x: 8, y: 26, fill: c, "font-size": 10 },
+          (n.type === "comment" ? n.parent : n.type === "issue" ? n.title : n.id).slice(0, 29),
+        );
+        shape(group, "title", {}, n.title + " · " + n.id);
+        group.onclick = () => {
+          if (moved) return;
+          pause();
+          selected = n.id;
+          const related = [...links.values()].filter((l) => l.source === n.id || l.target === n.id);
+          $("detail").textContent = [
+            n.title,
+            n.id +
+              " · " +
+              (n.missing
+                ? "Undiscovered · offline inventory"
+                : n.status + " · " + (n.is_complete ? "complete" : "partial")),
+            n.description ?? n.text ?? (n.parent ? "Comment on " + n.parent : ""),
+            ...(n.comments || []).map(
+              (c) => "Comment · " + c.author_name + " · " + c.created_at + "\n" + c.body,
+            ),
+            ...related.map((l) => describe(l) + (l.reason ? " — " + l.reason : "")),
+          ].join("\n\n");
+          $("detail").scrollTop = 0;
+          draw();
+        };
+      }
+    }
+    // Index explorer requests and replies independently of the playback cursor.
+    const turns = [];
+    let view = "input";
+    function indexExchange(e, index) {
+      if (e.agent !== "Explorer" && e.agent !== "Lead") return;
+      if (e.event === "model_request") {
+        turns.push({ request: e, index });
+        $("turn").add(new Option("Turn " + turns.length, turns.length - 1));
+        $("inspect").disabled = false;
+      } else if (e.event === "model_reply" && turns.length) {
+        turns.at(-1).reply = e;
+        if ($("inspector").open && +$("turn").value === turns.length - 1) renderMessages();
+      } else return;
+      e.exchange = turns.length - 1;
+    }
+    function fullInput(index) {
+      const history = [];
+      for (let i = 0; i <= index; i++) {
+        history.push(...(turns[i].request.messages || []));
+        if (i < index) history.push(...(turns[i].reply?.output || []));
+      }
+      return history;
+    }
+    function pretty(text) {
+      try {
+        return JSON.stringify(JSON.parse(text), null, 2);
+      } catch {
+        return text;
+      }
+    }
+    function messageCard(label, text, open = true) {
+      const card = document.createElement("details");
+      card.open = open;
+      const title = document.createElement("summary");
+      title.textContent = label;
+      const body = document.createElement("pre");
+      body.textContent = text;
+      card.append(title, body);
+      $("messages").append(card);
+    }
+    function renderMessages() {
+      const index = +$("turn").value;
+      const { request, reply } = turns[index];
+      const history = $("history").checked;
+      const items =
+        view === "input"
+          ? history
+            ? fullInput(index)
+            : request.messages
+          : view === "tools"
+            ? request.tools
+            : reply?.output;
+      $("historyLabel").hidden = view !== "input";
+      for (const button of document.querySelectorAll("[data-view]"))
+        button.setAttribute("aria-pressed", button.dataset.view === view);
+      const usage = reply?.usage;
+      $("tokens").textContent =
+        usage?.input_tokens != null
+          ? usage.input_tokens.toLocaleString() +
+            " input · " +
+            usage.output_tokens.toLocaleString() +
+            " output tokens"
+          : "";
+      const box = $("messages");
+      box.replaceChildren();
+      box.scrollTop = 0;
+      if (!items?.length) {
+        box.textContent =
+          view === "output" && !reply && !finished
+            ? "Waiting for the explorer’s reply…"
+            : "No recorded messages available for this view.";
+        return;
+      }
+      if ($("raw").checked) {
+        messageCard(view + " · " + items.length + " items", JSON.stringify(items, null, 2));
+        return;
+      }
+      const calls = new Map();
+      for (const turn of turns.slice(0, index)) {
+        for (const item of turn.reply?.output || [])
+          if (item.type === "function_call") calls.set(item.call_id, item);
+      }
+      const note = document.createElement("p");
+      note.className = "muted";
+      note.textContent =
+        view === "input"
+          ? history
+            ? "Full recorded input in conversation order."
+            : "New messages sent this turn. Enable Full history to include previous turns."
+          : view === "output"
+            ? "Recorded reply. Tool results appear in the next turn’s input."
+            : "Tools made available to the explorer for this request.";
+      box.append(note);
+      items.forEach((item, i) => {
+        let label = item.role || item.name || item.type;
+        let body = item.content;
+        if (view === "tools") body = JSON.stringify(item, null, 2);
+        else if (item.type === "function_call") {
+          label = "Tool request · " + item.name;
+          body = pretty(item.arguments);
+        } else if (item.type === "function_call_output") {
+          const call = calls.get(item.call_id);
+          label = "Tool result · " + (call?.name || item.call_id);
+          if (call) label += " · " + call.arguments;
+          body = pretty(item.output);
+        } else if (Array.isArray(body))
+          body = body.map((part) => part.text || JSON.stringify(part)).join("\n");
+        else if (typeof body === "string" && body.startsWith("Progress: "))
+          body = "Progress\n" + pretty(body.slice(10));
+        messageCard(
+          i + 1 + " · " + label,
+          body ?? JSON.stringify(item, null, 2),
+          !(view === "input" && history && i < items.length - request.messages.length),
+        );
+      });
+    }
+    function inspect(index, tab) {
+      pause();
+      $("turn").value = index;
+      view = tab;
+      renderMessages();
+      $("inspector").showModal();
+    }
+    $("inspect").onclick = () =>
+      inspect(
+        Math.max(
+          0,
+          turns.findLastIndex((t) => t.index <= position),
+        ),
+        "input",
+      );
+    $("close").onclick = () => $("inspector").close();
+    for (const id of ["turn", "history", "raw"]) $(id).onchange = renderMessages;
+    for (const button of document.querySelectorAll("[data-view]"))
+      button.onclick = () => {
+        view = button.dataset.view;
+        renderMessages();
+      };
+    function add(e) {
+      if (e.inventory?.length) {
+        inventory = e.inventory;
+        delete e.inventory;
+        $("coverage").hidden = false;
+        draw();
+      }
+      if (e.event === "plan") e.turn = ++turnCount;
+      const i = events.push(e);
+      indexExchange(e, i);
+      const button = document.createElement("button");
+      button.textContent = String(i).padStart(3, "0") + "  " + describe(e);
+      if (e.event === "plan") button.className = "decision";
+      if (e.exchange != null) {
+        button.className = "exchange";
+        button.textContent += " · Turn " + (e.exchange + 1) + " ↗";
+      }
+      button.hidden = !visible(e);
+      button.onclick = () => {
+        pause();
+        seek(i);
+        if (e.exchange != null)
+          inspect(e.exchange, e.event === "model_request" ? "input" : "output");
+      };
+      $("log").append(button);
+      $("range").max = i;
+      if (i === 1)
+        $("profile").textContent =
+          (e.profile_id || "Workspace") + "  /  " + (e.mode || "Agent run");
+      status();
+    }
+    function visible(e) {
+      return !$("filter").value || $("filter").value.split(" ").includes(e.event);
+    }
+    function status() {
+      $("position").textContent = position + " / " + events.length;
+      $("state").textContent = !playing
+        ? "Ⅱ PAUSED"
+        : finished && position === events.length
+          ? events.at(-1)?.event === "run_failed"
+            ? "FAILED"
+            : "COMPLETE"
+          : recording || finished
+            ? "▶ REPLAY"
+            : position + 1 >= events.length
+              ? "● LIVE"
+              : "▶ BUFFERED";
+      $("play").textContent = playing
+        ? finished && position === events.length
+          ? "Replay"
+          : "Pause"
+        : "Play";
+    }
+    function seek(i) {
+      if (i < position) {
+        nodes.clear();
+        links.clear();
+        calls = cache = position = 0;
+        activePlan = null;
+        lastRequest = "";
+      }
+      while (position < i) apply(events[position++]);
+      selected = "";
+      $("calls").textContent = calls;
+      $("cache").textContent = cache;
+      $("nodes").textContent = nodes.size;
+      $("links").textContent = links.size;
+      $("range").value = i;
+      const e = events[i - 1];
+      $("plan").textContent = activePlan
+        ? planLabel(activePlan)
+        : "List spaces before choosing any searches";
+      $("now").textContent = e ? describe(e) : "Start of run";
+      $("detail").textContent = e
+        ? (e.event === "plan" ? e.actions.map(actionLabel).join("\n") : lastRequest) +
+          "\n\n" +
+          JSON.stringify(e, null, 2)
+        : "";
+      $("detail").scrollTop = 0;
+      $("log").querySelector(".active")?.classList.remove("active");
+      const row = $("log").children[i - 1];
+      if (row) {
+        row.classList.add("active");
+        if (!row.hidden) {
+          const log = $("log"),
+            bounds = log.getBoundingClientRect(),
+            item = row.getBoundingClientRect();
+          if (item.bottom > bounds.bottom) log.scrollTop += item.bottom - bounds.bottom;
+          if (item.top < bounds.top) log.scrollTop -= bounds.top - item.top;
+        }
+      }
+      draw();
+      status();
+    }
+    function pause() {
+      playing = false;
+      status();
+    }
+    $("play").onclick = () => {
+      if (finished && position === events.length) {
+        seek(0);
+        playing = true;
+      } else playing = !playing;
+      status();
+    };
+    $("range").oninput = () => {
+      pause();
+      seek(+$("range").value);
+    };
+    $("back").onclick = () => {
+      pause();
+      seek(Math.max(0, position - 1));
+    };
+    $("step").onclick = () => {
+      pause();
+      seek(Math.min(events.length, position + 1));
+    };
+    $("decision").onclick = () => {
+      pause();
+      const i = events.findIndex((e, j) => j >= position && e.event === "plan");
+      seek(i < 0 ? events.length : i + 1);
+    };
+    $("next").onclick = () => {
+      pause();
+      const i = events.findIndex((e, j) => j >= position && e.event === "request");
+      seek(i < 0 ? events.length : i + 1);
+    };
+    $("end").onclick = () => {
+      playing = true;
+      seek(events.length);
+    };
+    $("filter").onchange = () =>
+      events.forEach((e, i) => ($("log").children[i].hidden = !visible(e)));
+    $("find").oninput = () => {
+      selected = "";
+      draw();
+    };
+    $("reset").onclick = () => {
+      $("find").value = "";
+      seek(position);
+    };
+    $("wide").onclick = () => {
+      $("map").classList.add("wide");
+      zoom = 1;
+      panX = panY = 0;
+      draw();
+    };
+    $("fit").onclick = () => {
+      $("map").classList.remove("wide");
+      zoom = 1;
+      panX = panY = 0;
+      draw();
+    };
+    $("plus").onclick = () => {
+      zoom = Math.min(6, zoom * 1.3);
+      draw();
+    };
+    $("minus").onclick = () => {
+      zoom = Math.max(0.5, zoom / 1.3);
+      draw();
+    };
+    $("svg").onpointerdown = (e) => {
+      moved = false;
+      if (!$("map").classList.contains("wide") || e.pointerType === "mouse")
+        drag = [e.clientX, e.clientY];
+    };
+    window.onpointerup = () => (drag = null);
+    window.onpointermove = (e) => {
+      if (!drag) return;
+      const scale = $("svg").getScreenCTM().a;
+      panX += (drag[0] - e.clientX) / scale;
+      panY += (drag[1] - e.clientY) / scale;
+      moved = true;
+      drag = [e.clientX, e.clientY];
+      draw();
+    };
+    function tick() {
+      if (playing && position < events.length) seek(position + 1);
+      setTimeout(tick, +$("speed").value);
+    }
+    async function load() {
+      if (recording) recording.forEach(add);
+      else {
+        const response = await fetch("/events");
+        if (!response.ok) throw Error("Cannot connect to event stream");
+        let buffer = "";
+        for await (const text of response.body.pipeThrough(new TextDecoderStream())) {
+          const lines = (buffer + text).split("\n");
+          buffer = lines.pop();
+          for (const line of lines) if (line) add(JSON.parse(line));
+        }
+        if (events.at(-1)?.event !== "run_finished" && events.at(-1)?.event !== "run_failed")
+          throw Error("Stream interrupted");
+      }
+      finished = true;
+      status();
+    }
+    draw();
+    tick();
+    load().catch((error) => {
+      add({ event: "run_failed", error: String(error) });
+      finished = true;
+      status();
+    });
+  </script>
+</html>
