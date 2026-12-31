@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 from agent_tests.discovery_profiles import PROFILES, fixture
-from graph_viewer import viewer_inventory
+from graph.graph_viewer import viewer_inventory
 
 
 def measure(directory):

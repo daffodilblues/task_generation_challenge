@@ -1,4 +1,4 @@
-"""Follow a real agent run or replay it locally.
+"""Follow a real agent run or replay it locally with python -m graph.graph_viewer.
 
 --discover runs the production explorer once. The viewer pairs graph events with the explorer's saved conversation.
 """
@@ -22,7 +22,7 @@ from taskgen.environment import load_profile
 from taskgen.workspace import Workspace
 from tracing.trace import Trace
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def viewer_profile(profile_id):
@@ -162,7 +162,7 @@ def follow(path, send):
 
 def html(events=None):
     data = json.dumps(events, ensure_ascii=False).replace("<", "\\u003c")
-    template = (ROOT / "graph" / "viewer.html").read_text(encoding="utf-8")
+    template = Path(__file__).with_name("viewer.html").read_text(encoding="utf-8")
     return template.replace(
         "const recording = null; // EMBED_RECORDING", f"const recording = {data};"
     )

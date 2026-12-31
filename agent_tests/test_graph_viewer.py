@@ -9,9 +9,9 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from agents.explorer.page_issue_finder import PageIssueFinder
+from graph.graph_viewer import ROOT, discover, follow, html
 from graph.workplace_graph import WorkplaceGraph
 from graph.workplace_reader import WorkplaceReader
-from graph_viewer import ROOT, discover, follow, html
 from taskgen.environment import load_profile
 from taskgen.workspace import Workspace
 from tracing.trace import Trace
@@ -41,7 +41,7 @@ class ViewerTest(unittest.TestCase):
             call_id="search",
             arguments=json.dumps({"operation": "chat.search", "arguments": {"query": "release"}}),
         )
-        with tempfile.TemporaryDirectory() as folder, patch("graph_viewer.Model") as model:
+        with tempfile.TemporaryDirectory() as folder, patch("graph.graph_viewer.Model") as model:
             path = Path(folder)
             model.return_value.ask.side_effect = [
                 SimpleNamespace(output=[action]),

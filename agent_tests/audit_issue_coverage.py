@@ -8,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 from agents.limits import WORKSPACE_CALL_LIMIT, WRITING_RESERVE
-from graph_viewer import viewer_profile
+from graph.graph_viewer import viewer_profile
 from taskgen.workspace import Workspace
 
 
