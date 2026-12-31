@@ -2,6 +2,8 @@
 
 Start with [solution.py](solution.py). The runner calls `generate_tasks()` to build a graph of the records the agent discovers, select issues, and produce ten validated tasks.
 
+[Open the full architecture diagram (SVG)](diagrams/architecture.svg) to follow discovery, writing, validation, retries and editing.
+
 ## Code walkthrough
 
 | Folder | What happens here |
